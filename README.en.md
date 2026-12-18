@@ -90,7 +90,7 @@ Common options:
 | `--synteny-layout both\|schematic\|genomic` | Microsynteny layouts; default `both` |
 | `--vista-style publication\|report\|classic\|journal\|journal-full` | VISTA style; legacy default `publication`, `--clade` default `journal` |
 | `--query-list FILE_OR_DIR` | Multi-query manifest (TSV: label<TAB>genome) or genome folder |
-| `--threads N` | Analysis threads (default `min(4, CPU)`, override with `QUICKMAP_THREADS`; parallel tasks share this budget) |
+| `--threads N` | Analysis threads (default `min(8, CPU)`, override with `QUICKMAP_THREADS`; parallel tasks share this budget) |
 | `--jobs N` | Figure export workers (0=auto up to 4) |
 | `-h, --help` / `--version` | Help / version |
 
@@ -111,7 +111,7 @@ Environment: `QUICKMAP_THREADS`, `QUICKMAP_SCRATCH_DIR`, `QUICKMAP_DISABLE_SHM=1
 
 ## 4. Performance and implementation
 
-- All analysis threads share the `--threads` budget (default `min(4, CPU)`): parallel query sketching in `--clade`/`--query-list`; parallel per-track panel projection/LASTZ/sdust scoring; parallel multi-gene secondary validation.
+- All analysis threads share the `--threads` budget (default `min(8, CPU)`; benchmark on a 50 kb window: 1/2/4/8 threads = 84.1/50.3/21.9/13.9 s, 8 threads fastest): parallel query sketching in `--clade`/`--query-list`; parallel per-track panel projection/LASTZ/sdust scoring; parallel multi-gene secondary validation.
 - Figure export writes PDF/SVG/600 dpi PNG in parallel via POSIX fork; Matplotlib is preloaded during the primary qmfast run.
 - `/dev/shm`: on POSIX, per-run scratch files go to `/dev/shm/quickmap-<pid>-*` (auto-cleaned at exit); falls back to the system temp directory when unavailable or on Windows; override with `QUICKMAP_SCRATCH_DIR`.
 - Rust core: `qmfast` implements projection parsing/scoring/screening and RefDb caching in Rust; miniprot, minimap2, LASTZ and sdust are already high-performance native tools. Python handles orchestration, reporting and Matplotlib publication figures; report/version rendering was profiled with fast-anything and cached (repeat calls from ~2.8 s to sub-second). Further Rust rewrites of external aligners/plotting were assessed as no-gain and risky for visual parity.

@@ -67,7 +67,9 @@ def default_threads():
                 return n
         except ValueError:
             pass
-    return max(1, min(4, os.cpu_count() or 1))
+    # Benchmark-guided default (see V3.6.3-preview release notes): up to 8 threads
+    # on larger hosts, capped by log2-style practical parallel stage budget.
+    return max(1, min(8, os.cpu_count() or 1))
 
 
 def _first_existing(paths, default=None):

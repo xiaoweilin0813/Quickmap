@@ -15,7 +15,7 @@ class DefaultThreads(unittest.TestCase):
         with patch.dict(os.environ, {'QUICKMAP_THREADS': ''}):
             n = config.default_threads()
             self.assertGreaterEqual(n, 1)
-            self.assertLessEqual(n, 4)
+            self.assertLessEqual(n, 8)
 
 
 class ParallelExportParity(unittest.TestCase):

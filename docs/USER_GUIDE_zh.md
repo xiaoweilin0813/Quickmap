@@ -41,7 +41,7 @@ Windows：`python quickmap --version` 或 `quickmap.bat -g tbx4 genome.fa -o out
 | 多物种清单 | `bash quickmap3 --clade teleost -g tbx4 --query-list manifest.tsv -o out_panel` | TSV: label<TAB>genome；也接受文件夹 |
 
 - 默认一次输出全部可用图表：`--synteny-layout both`（schematic+genomic）、`--validate-loss all`（全部基因二级验证）、`--clade` 默认 journal 主图+`_full`+`_target`。
-- `--threads N` 默认 `min(4, CPU)`，`QUICKMAP_THREADS` 可覆盖；并行任务共享预算。`--jobs` 控制图形导出并行进程数。
+- `--threads N` 默认 `min(8, CPU)`（50 kb 窗口实测 1/2/4/8 线程为 84.1/50.3/21.9/13.9 s，8 线程最快），`QUICKMAP_THREADS` 可覆盖；并行任务共享预算。`--jobs` 控制图形导出并行进程数。
 - 临时目录默认优先 `/dev/shm`（`QUICKMAP_SCRATCH_DIR` 可覆盖，`QUICKMAP_DISABLE_SHM=1` 禁用），进程退出自动清理。
 - 启动横幅显示版本、作者、邮箱、项目链接；`QUICKMAP_NO_BANNER=1` 关闭；`bash quickmap3 --help` 查看完整帮助。
 

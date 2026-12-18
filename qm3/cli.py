@@ -44,7 +44,7 @@ Author: {AUTHOR} <{CONTACT_EMAIL}> | Project: {PROJECT_URL}
   --vista-style MODE  VISTA 风格: publication(默认论文图)/ report(分析报告 Overview+Zoom)/ classic /
                       journal(共轴论文图) / journal-full(0–100%)
   --jobs N            图形导出并行进程数 (0=auto 最多4, 1=顺序)
-  --threads N         分析线程数 (默认 auto 最多4; 影响 qmfast/miniprot/比对与并行任务)
+  --threads N         分析线程数 (默认 auto 最多8; 影响 qmfast/miniprot/比对与并行任务)
   --query-list FILE   多物种比较 VISTA manifest (TSV: label<TAB>genome)，也可直接给基因组文件夹
   -h, --help          显示本帮助
   --version           显示版本

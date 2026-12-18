@@ -92,7 +92,7 @@ Windows 可用 `python quickmap ...` 或 `quickmap.bat ...`。
 | `--synteny-layout both\|schematic\|genomic` | 微共线性布局，默认 `both` |
 | `--vista-style publication\|report\|classic\|journal\|journal-full` | VISTA 风格；legacy 默认 `publication`，`--clade` 默认 `journal` |
 | `--query-list FILE_OR_DIR` | 多物种比较 manifest（TSV：label<TAB>genome）或基因组文件夹 |
-| `--threads N` | 分析线程数（默认 `min(4, CPU)`，`QUICKMAP_THREADS` 覆盖；并行任务在该预算内分配） |
+| `--threads N` | 分析线程数（默认 `min(8, CPU)`，`QUICKMAP_THREADS` 覆盖；并行任务在该预算内分配） |
 | `--jobs N` | 图形导出并行进程数（0=auto，最多 4） |
 | `-h, --help` / `--version` | 帮助 / 版本 |
 
@@ -119,7 +119,7 @@ Windows 可用 `python quickmap ...` 或 `quickmap.bat ...`。
 
 ## 4. 性能与实现说明
 
-- 所有分析线程统一受 `--threads`（默认 `min(4, CPU)`）预算控制：
+- 所有分析线程统一受 `--threads`（默认 `min(8, CPU)`；基于 50 kb 窗口实测 1/2/4/8 线程为 84.1/50.3/21.9/13.9 s，8 线程最快）预算控制：
   - `--clade` / `--query-list`：多 query 距离推断（`qmfast sketch`）并行；panel 中每个基因的 4 参考+query 轨道（投影、LASTZ、sdust 评分）并行；多基因二级验证并行。
   - 图形导出：POSIX 下 PDF/SVG/600 dpi PNG 三格式 `fork` 并行；Matplotlib 在 qmfast 主投影期间后台预加载。
 - `/dev/shm` 临时目录：POSIX 下默认把运行期临时文件放入 `/dev/shm/quickmap-<pid>-*`（进程退出自动清理）；不可写或 Windows 自动回退系统临时目录；可用 `QUICKMAP_SCRATCH_DIR` 覆盖。
