@@ -92,6 +92,7 @@ Quickmap 调用或遵循下列工具，源码树不包含这些工具，它们�
 | 工具 | 作用 | 代码仓库 |
 | --- | --- | --- |
 | TOGA / TOGA2 | 直系同源与基因丢失分类框架，丢失与同源分类沿用该框架 | https://github.com/hillerlab/TOGA2 ，https://github.com/hillerlab/TOGA |
+| VISTA（概念） | 保守性图的展示风格与术语；独立实现，不使用 VISTA 代码或网页服务 | https://genome.lbl.gov/vista/index.shtml |
 | miniprot | 蛋白到基因组比对 | https://github.com/lh3/miniprot |
 | minimap2 | 局部核苷酸比对 | https://github.com/lh3/minimap2 |
 | LASTZ | 保守性轨道所需的成对比对 | https://github.com/lastz/lastz |
@@ -101,6 +102,8 @@ Quickmap 调用或遵循下列工具，源码树不包含这些工具，它们�
 | Matplotlib | 图形导出 | https://github.com/matplotlib/matplotlib |
 
 基因丢失与直系同源分类沿用 TOGA/TOGA2 的分类方案。当前 Rust 引擎 `qmfast` 直接完成这些判定，不运行 TOGA2 流程。
+
+VISTA 风格的保守性图沿用 VISTA 的展示概念。Quickmap 使用自己的实现，不包含 VISTA 代码，也不调用 VISTA 网页服务。引用 VISTA：Mayor C 等. VISTA: visualizing global DNA sequence alignments of arbitrary length. *Bioinformatics* 2000;16(11):1046-1047；Frazer KA 等. VISTA: computational tools for comparative genomics. *Nucleic Acids Research* 2004;32:W273-W279。VISTA 网页工具：https://genome.lbl.gov/vista/index.shtml
 
 使用基因丢失结果时请引用：
 

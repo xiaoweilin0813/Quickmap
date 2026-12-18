@@ -13,7 +13,7 @@ Version: `preview`
 
 ## Gene loss and orthology attribution
 
-Gene loss and orthology classes follow the TOGA/TOGA2 classification framework. The Rust engine `qmfast` implements the projection and classification directly and does not run the TOGA2 pipeline. See `THIRD_PARTY_NOTICES.md` for repositories and citations.
+Gene loss and orthology classes follow the TOGA/TOGA2 classification framework. The Rust engine `qmfast` implements the projection and classification directly and does not run the TOGA2 pipeline. VISTA-style conservation plots credit the original VISTA papers and web tools and use an independent implementation. See `THIRD_PARTY_NOTICES.md` for the dependency and license audit, repositories and citations.
 
 ## Validation
 

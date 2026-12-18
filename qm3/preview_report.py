@@ -102,6 +102,11 @@ DEPENDENCIES = [
     ('sdust', 'Low-complexity masking for conservation sensitivity audit',
      'MIT', 'https://github.com/lh3/sdust',
      'Li H. sdust: symmetric DUST low-complexity masker (https://github.com/lh3/sdust).'),
+    ('VISTA (visualization concept)', 'Conservation plot presentation follows the VISTA concept; Quickmap uses an independent implementation and does not include VISTA code or call the VISTA web service',
+     'Not bundled (attribution only)', 'https://genome.lbl.gov/vista/index.shtml',
+     'Mayor C et al. VISTA: visualizing global DNA sequence alignments of arbitrary length. Bioinformatics. 2000;16(11):1046-1047. '
+     'doi:10.1093/bioinformatics/16.11.1046; Frazer KA et al. VISTA: computational tools for comparative genomics. '
+     'Nucleic Acids Res. 2004;32(Web Server issue):W273-W279. doi:10.1093/nar/gkh458'),
     ('Mash-distance estimator', 'Fixed-rate MinHash genome distance for reference ranking',
      'Free software (Mash reference implementation)', 'https://github.com/marbl/Mash',
      'Ondov BD et al. Mash: fast genome and metagenome distance estimation using MinHash. Genome Biol. 2016;17:132. '
@@ -413,7 +418,10 @@ def methods_markdown(ctx):
                  'query genomes on one shared reference axis; panel.json stores parameters, digests, '
                  'anchors, search ranges and window statistics for deterministic offline redraw. '
                  'Per-format PDF/SVG/PNG export can run in parallel; graphical output is deterministic and '
-                 'does not alter numeric results.')
+                 'does not alter numeric results. Conservation plot presentation follows the VISTA concept '
+                 '(Mayor et al., Bioinformatics 2000;16:1046-1047; Frazer et al., Nucleic Acids Res 2004;32:W273-W279; '
+                 'https://genome.lbl.gov/vista/index.shtml). Quickmap uses an independent implementation and does '
+                 'not include VISTA code or call the VISTA web service.')
     lines.append('')
     lines.append('### Software, availability and reproducibility')
     lines.append('Analyses were run with ' + RELEASE_NAME + ' (' + VERSION + '; ' + PROJECT_URL + '; '

@@ -92,6 +92,7 @@ Quickmap calls or follows the tools below. They are not bundled in the source tr
 | Tool | Role | Source code |
 | --- | --- | --- |
 | TOGA / TOGA2 | Orthology and gene-loss classification framework followed by the loss and orthology calls | https://github.com/hillerlab/TOGA2 , https://github.com/hillerlab/TOGA |
+| VISTA (concept) | Conservation plot style and terminology; independent implementation, no VISTA code or web service used | https://genome.lbl.gov/vista/index.shtml |
 | miniprot | Protein-to-genome alignment | https://github.com/lh3/miniprot |
 | minimap2 | Local nucleotide alignment | https://github.com/lh3/minimap2 |
 | LASTZ | Pairwise alignment for conservation profiles | https://github.com/lastz/lastz |
@@ -101,6 +102,8 @@ Quickmap calls or follows the tools below. They are not bundled in the source tr
 | Matplotlib | Figure export | https://github.com/matplotlib/matplotlib |
 
 Gene loss and orthology classes follow the TOGA/TOGA2 classification scheme. The current Rust engine (`qmfast`) makes these calls directly and does not run the TOGA2 pipeline.
+
+VISTA-style conservation plots follow the VISTA presentation concept. Quickmap has its own implementation and does not include VISTA code or call the VISTA web service. Cite VISTA as Mayor C et al. VISTA: visualizing global DNA sequence alignments of arbitrary length. *Bioinformatics* 2000;16(11):1046-1047, and Frazer KA et al. VISTA: computational tools for comparative genomics. *Nucleic Acids Research* 2004;32:W273-W279. VISTA web tools: https://genome.lbl.gov/vista/index.shtml
 
 If you use the gene-loss calls, cite:
 
