@@ -2,7 +2,7 @@
   <img src="docs/images/quickmap_logo.svg" alt="Quickmap" width="520">
 </p>
 
-# quickmap-preview
+# quickmap
 
 Quickmap maps proteins from a reference gene model onto a query genome, checks local gene order, and draws conservation tracks for a target gene. It is built for simple input and clear figures.
 
