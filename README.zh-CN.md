@@ -58,7 +58,7 @@ quickmap window.fa -o out_window
 
 每次运行会在 `figures/` 输出 PDF、SVG 和 PNG 图，在根目录生成 `quickmap_report.md` 与 `quickmap_report.log`，在 `summary/` 输出表格，在 `result.json` 输出结构化结果。
 
-海马基因组 tbx4 位点与四套硬骨鱼参考的 VISTA 比较，按距离自动选择三刺鱼为参考：
+海马基因组 tbx4 位点与四套硬骨鱼参考的 VISTA 比较（目标区间），按距离自动选择三刺鱼为参考：
 
 ![tbx4 four-reference VISTA](docs/images/tbx4_vista.svg)
 

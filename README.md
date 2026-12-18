@@ -58,7 +58,7 @@ For genome input, Quickmap runs the usual projection and synteny analysis and, w
 
 Each run writes PDF, SVG and PNG figures to `figures/`, a text report to `quickmap_report.md` and `quickmap_report.log`, tables to `summary/`, and structured results to `result.json`.
 
-tbx4 in the seahorse genome with the four teleost references. Stickleback was selected as the reference by distance.
+tbx4 in the seahorse genome with the four teleost references, target region. Stickleback was selected as the reference by distance.
 
 ![tbx4 four-reference VISTA](docs/images/tbx4_vista.svg)
 
