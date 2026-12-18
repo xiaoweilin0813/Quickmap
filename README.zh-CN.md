@@ -94,6 +94,12 @@ quickmap window.fa -o out_window
 
 每次运行会在 `figures/` 输出 PDF、SVG 和 PNG 图，在根目录生成 `quickmap_report.md` 与 `quickmap_report.log`，在 `summary/` 输出表格，在 `result.json` 输出结构化结果。
 
+命令会把投影图和共线性图写入 `out_her/figures/`，并在 `out_her/four_reference/` 中自动运行四参考比较；四参考 VISTA 图（`multi_tbx4_vista*`）也会复制到 `out_her/figures/`。报告为 `out_her/quickmap_report.md` 与 `out_her/four_reference_report.md`。
+
+海马是基因丢失的典型案例。2016 年海马基因组论文将 *tbx4* 的丢失与腹鳍缺失联系起来（Lin Q, Fan S, Zhang Y, 等. The seahorse genome and the evolution of its specialized morphology. *Nature* 2016;540(7633):395-399. doi:10.1038/nature20595）。这里以海马 *tbx4* 基因座作为测试案例。
+
+测试案例：海马基因组 tbx4 位点与四套硬骨鱼参考的 VISTA 比较（目标区间）。参考物种按与海马基因组的 Mash 距离选择：用固定采样率 1/2048 的 canonical 21-mer MinHash 草图计算 *d* = −ln(2*c*/(*a*+*b*))/21（*a*、*b*、*c* 分别为查询、参考和共享哈希数），其中三刺鱼的距离最小（D = 0.22801；青鳉 0.23058、斑马鱼 0.23710、白斑狗鱼 0.25214）。详见 Ondov BD 等. Mash: fast genome and metagenome distance estimation using MinHash. *Genome Biology* 2016;17:132. doi:10.1186/s13059-016-0997-x。
+
 ### 复现 tbx4 图
 
 需要准备的文件：
@@ -107,11 +113,7 @@ quickmap ref download teleost
 quickmap -g tbx4 HER.genome.fa -o out_her
 ```
 
-命令会把投影图和共线性图写入 `out_her/figures/`，并在 `out_her/four_reference/` 中自动运行四参考比较；四参考 VISTA 图（`multi_tbx4_vista*`）也会复制到 `out_her/figures/`。报告为 `out_her/quickmap_report.md` 与 `out_her/four_reference_report.md`。
-
-海马是基因丢失的典型案例。2016 年海马基因组论文将 *tbx4* 的丢失与腹鳍缺失联系起来（Lin Q, Fan S, Zhang Y, 等. The seahorse genome and the evolution of its specialized morphology. *Nature* 2016;540(7633):395-399. doi:10.1038/nature20595）。这里以海马 *tbx4* 基因座作为测试案例。
-
-测试案例：海马基因组 tbx4 位点与四套硬骨鱼参考的 VISTA 比较（目标区间），按距离自动选择三刺鱼为参考：
+tbx4 四参考 VISTA 比较（目标区间）：
 
 <p align="center">
   <img src="docs/images/tbx4_vista.svg" alt="tbx4 four-reference VISTA" width="100%">
@@ -123,10 +125,10 @@ tbx4 基因组坐标微共线性图，只显示目标基因及其左右相邻各
   <img src="docs/images/tbx4_synteny_genomic.svg" alt="tbx4 genomic synteny" width="100%">
 </p>
 
-基因顺序示意图：
+海马基因组 tbx4 投影图（参考物种：三刺鱼），包含参考基因结构、直系同源证据与旁系同源比对：
 
 <p align="center">
-  <img src="docs/images/tbx4_synteny.svg" alt="tbx4 schematic synteny" width="100%">
+  <img src="docs/images/HER.genome_tbx4_projection.png" alt="tbx4 projection" width="100%">
 </p>
 
 ## 外部工具

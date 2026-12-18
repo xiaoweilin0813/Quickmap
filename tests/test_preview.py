@@ -260,6 +260,8 @@ class PreviewDocsContract(unittest.TestCase):
             self.assertIn('VISTA', text)
             self.assertIn('tbx4_vista.svg', text)
             self.assertIn('tbx4_synteny_genomic.svg', text)
+            self.assertIn('HER.genome_tbx4_projection.png', text)
+            self.assertNotIn('tbx4_synteny.svg', text)
             self.assertNotIn('3.6.3', text)
             self.assertNotIn('bash quickmap3', text)
         self.assertNotIn('## Performance', en)

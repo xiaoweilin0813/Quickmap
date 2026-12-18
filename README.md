@@ -94,6 +94,12 @@ For genome input, Quickmap runs the usual projection and synteny analysis and, w
 
 Each run writes PDF, SVG and PNG figures to `figures/`, a text report to `quickmap_report.md` and `quickmap_report.log`, tables to `summary/`, and structured results to `result.json`.
 
+The run writes the projection and synteny figures to `out_her/figures/` and runs the automatic four-reference comparison in `out_her/four_reference/`; its VISTA figures (`multi_tbx4_vista*`) are copied to `out_her/figures/` as well. Reports: `out_her/quickmap_report.md` and `out_her/four_reference_report.md`.
+
+Seahorse is a classic case of gene loss. The 2016 seahorse genome paper linked loss of *tbx4* to pelvic fin loss (Lin Q, Fan S, Zhang Y, et al. The seahorse genome and the evolution of its specialized morphology. *Nature* 2016;540(7633):395-399. doi:10.1038/nature20595). Here the seahorse *tbx4* locus is used as a test case.
+
+Test case: tbx4 in the seahorse genome with the four teleost references, target region. Stickleback was selected as the reference by Mash distance: canonical 21-mer MinHash sketches with fixed-rate 1/2048 sampling give *d* = −ln(2*c*/(*a*+*b*))/21, where *a*, *b* and *c* are the numbers of query, reference and shared hashes; stickleback had the smallest distance (D = 0.22801; medaka 0.23058, zebrafish 0.23710, pike 0.25214). See Ondov BD et al. Mash: fast genome and metagenome distance estimation using MinHash. *Genome Biology* 2016;17:132. doi:10.1186/s13059-016-0997-x.
+
 ### Reproducing the tbx4 figures
 
 Files you need:
@@ -107,11 +113,7 @@ quickmap ref download teleost
 quickmap -g tbx4 HER.genome.fa -o out_her
 ```
 
-The run writes the projection and synteny figures to `out_her/figures/` and runs the automatic four-reference comparison in `out_her/four_reference/`; its VISTA figures (`multi_tbx4_vista*`) are copied to `out_her/figures/` as well. Reports: `out_her/quickmap_report.md` and `out_her/four_reference_report.md`.
-
-Seahorse is a classic case of gene loss. The 2016 seahorse genome paper linked loss of *tbx4* to pelvic fin loss (Lin Q, Fan S, Zhang Y, et al. The seahorse genome and the evolution of its specialized morphology. *Nature* 2016;540(7633):395-399. doi:10.1038/nature20595). Here the seahorse *tbx4* locus is used as a test case.
-
-Test case: tbx4 in the seahorse genome with the four teleost references, target region. Stickleback was selected as the reference by distance.
+tbx4 four-reference VISTA comparison, target region.
 
 <p align="center">
   <img src="docs/images/tbx4_vista.svg" alt="tbx4 four-reference VISTA" width="100%">
@@ -123,10 +125,10 @@ tbx4 local synteny on genomic coordinates. Only the target gene and its immediat
   <img src="docs/images/tbx4_synteny_genomic.svg" alt="tbx4 genomic synteny" width="100%">
 </p>
 
-Schematic gene order:
+tbx4 projection on the seahorse genome (reference: stickleback): reference gene structure, orthology evidence and paralogous alignments.
 
 <p align="center">
-  <img src="docs/images/tbx4_synteny.svg" alt="tbx4 schematic synteny" width="100%">
+  <img src="docs/images/HER.genome_tbx4_projection.png" alt="tbx4 projection" width="100%">
 </p>
 
 ## External tools
