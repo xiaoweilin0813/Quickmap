@@ -2,7 +2,6 @@
   <a href="https://github.com/xiaoweilin0813/Quickmap"><img alt="release" src="https://img.shields.io/badge/release-preview-orange"></a>
   <a href="#install-with-conda"><img alt="conda" src="https://img.shields.io/badge/conda-coming%20soon-yellow"></a>
   <a href="https://github.com/xiaoweilin0813/Quickmap/actions"><img alt="CI" src="https://img.shields.io/badge/CI-no%20status-lightgrey"></a>
-  <a href="https://doi.org/10.1038/nature20595"><img alt="paper" src="https://img.shields.io/badge/paper-10.1038%2Fnature20595-blue"></a>
 </p>
 
 <p align="center">
