@@ -162,18 +162,21 @@ class BetaVista(unittest.TestCase):
 
     def test_help_reports_the_running_version(self):
         from qm3 import cli, __version__
-        self.assertIn('v' + __version__, cli.RUN_HELP.splitlines()[0])
+        self.assertIn(__version__, cli.RUN_HELP.splitlines()[0])
 
-    def test_schematic_separates_discordance_from_conserved_order(self):
+    def test_schematic_shows_only_target_and_immediate_flanks(self):
         from render_gallery import build_fixture
         j = build_fixture(self.base / 'syn')
         gene = j['genes'][0]
-        fig, _ = figure_synteny._draw_synteny_figure(self.plt, figure2._mpl()[3], j, gene,
-            gene['locus_validation'], layout='schematic', orientation='normalized')
-        for key in ('bcas3', 'tbx2b', 'brip1', 'tbx4', 'lhx1a'):
-            labels = [t.get_position() for t in fig.axes[0].texts if t.get_text().replace('† ', '') == key]
-            self.assertEqual(len(labels), 2)
-            if key == 'lhx1a':
-                self.assertGreater(abs(labels[0][0] - labels[1][0]), .7)
-            else:
-                self.assertAlmostEqual(labels[0][0], labels[1][0])
+        for mode in ('schematic', 'genomic'):
+            with self.subTest(layout=mode):
+                fig, _ = figure_synteny._draw_synteny_figure(self.plt, figure2._mpl()[3], j, gene,
+                    gene['locus_validation'], layout=mode, orientation='normalized')
+                texts = [t.get_text().replace('† ', '') for t in fig.axes[0].texts]
+                for key in ('tbx2b', 'brip1', 'tbx4'):
+                    labels = [t.get_position() for t in fig.axes[0].texts if t.get_text().replace('† ', '') == key]
+                    self.assertEqual(len(labels), 2)
+                    if mode == 'schematic':
+                        self.assertAlmostEqual(labels[0][0], labels[1][0])
+                for key in ('bcas3', 'lhx1a'):
+                    self.assertNotIn(key, texts)

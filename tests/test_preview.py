@@ -12,13 +12,15 @@ from qm3 import banner, clades, cli, config, multi, pipeline, preview_report, ve
 class PreviewMetadata(unittest.TestCase):
     def test_version_and_metadata(self):
         self.assertEqual(version.RELEASE_NAME, 'quickmap-preview')
-        self.assertIn('preview', version.VERSION)
+        self.assertEqual(version.VERSION, 'preview')
+        self.assertNotIn('3.6.3', cli.RUN_HELP)
+        self.assertNotIn('3.6.3', banner.banner_text())
         self.assertEqual(version.PROJECT_URL, 'https://github.com/xiaoweilin0813/Quickmap')
         self.assertEqual(version.CONTACT_EMAIL, 'xiaoweilin21@mails.ucas.ac.cn')
         self.assertEqual(version.AUTHOR, 'Weilin Xiao')
 
     def test_help_and_defaults(self):
-        self.assertIn('v' + version.VERSION, cli.RUN_HELP.splitlines()[0])
+        self.assertIn(version.VERSION, cli.RUN_HELP.splitlines()[0])
         self.assertIn('journal', cli.RUN_HELP)
         self.assertIn(version.PROJECT_URL, cli.RUN_HELP)
         args = cli._run_parser().parse_args([])
@@ -158,6 +160,93 @@ class PreviewReport(unittest.TestCase):
                 self.assertIn(token, md)
             self.assertNotIn('## ', log)
             self.assertIn('Publication-grade Methods', log)
+
+
+class AutoCombinedMain(unittest.TestCase):
+    def test_version_prints_preview_only(self):
+        import io
+        from contextlib import redirect_stdout
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = cli.main(['--version'])
+        self.assertEqual(rc, 0)
+        self.assertEqual(buf.getvalue().strip(), 'Quickmap preview')
+
+    def test_main_runs_legacy_and_auto_four_reference(self):
+        with tempfile.TemporaryDirectory() as td:
+            genome = Path(td) / 'g.fa'
+            genome.write_text('>c\n' + ('ACGTN' * 1000) + '\n')
+            out = Path(td) / 'out'
+            calls = []
+            def fake_legacy(args):
+                calls.append(('legacy', getattr(args, 'clade', None)))
+                (out / 'figures').mkdir(parents=True, exist_ok=True)
+                (out / 'figures' / 'legacy_projection.svg').write_text('<svg/>')
+                return 0
+            def fake_compare(args, lib, keys):
+                calls.append(('panel', args.clade, str(args.out), args.vista_style))
+                p = Path(args.out)
+                (p / 'figures').mkdir(parents=True)
+                (p / 'figures' / 'multi_tbx4_vista.svg').write_text('<svg/>')
+                (p / 'quickmap_report.md').write_text('# report')
+                (p / 'quickmap_report.log').write_text('report')
+                return 0
+            with mock.patch.object(cli, '_auto_four_reference_keys', return_value=('zebrafish', 'stickleback', 'pike', 'medaka')), \
+                    mock.patch('qm3.catalog.RefLibrary'), \
+                    mock.patch('qm3.pipeline.run_pipeline', side_effect=fake_legacy), \
+                    mock.patch('qm3.panel.compare', side_effect=fake_compare):
+                rc = cli.main(['-g', 'tbx4', str(genome), '-o', str(out), '--threads', '1'])
+            self.assertEqual(rc, 0)
+            self.assertEqual(calls[0], ('legacy', None))
+            self.assertEqual(calls[1][0], 'panel')
+            self.assertEqual(calls[1][1], 'teleost')
+            self.assertEqual(calls[1][3], 'journal')
+            self.assertTrue((out / 'figures' / 'multi_tbx4_vista.svg').is_file())
+            self.assertTrue((out / 'four_reference_report.md').is_file())
+
+
+class AutoFourReference(unittest.TestCase):
+    def _lib(self, td):
+        from types import SimpleNamespace
+        return SimpleNamespace(tools=SimpleNamespace(cache_dir=td),
+                               resolve=lambda x: {'species': 'zebrafish'})
+
+    def test_auto_keys_only_for_genome_input_without_clade(self):
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / 'genome.fa'
+            p.write_text('>c\n' + ('ACGTN' * 1000) + '\n')
+            lib = self._lib(td)
+            keys = ('zebrafish', 'stickleback', 'pike', 'medaka')
+            base = dict(clade=None, gene='tbx4', no_figure=False, ref=None,
+                        query_list=None, input=str(p))
+            with mock.patch.object(clades, 'require_panel', return_value=keys), \
+                    mock.patch.object(pipeline, 'fasta_stats', return_value={'total': 20_000_000}), \
+                    mock.patch.object(pipeline, 'detect_mode', return_value='genome'):
+                self.assertEqual(cli._auto_four_reference_keys(SimpleNamespace(**base), lib), keys)
+            with mock.patch.object(clades, 'require_panel', return_value=keys), \
+                    mock.patch.object(pipeline, 'fasta_stats', return_value={'total': 5000}), \
+                    mock.patch.object(pipeline, 'detect_mode', return_value='window'):
+                self.assertIsNone(cli._auto_four_reference_keys(SimpleNamespace(**base), lib))
+            with mock.patch.object(clades, 'require_panel', return_value=keys), \
+                    mock.patch.object(pipeline, 'fasta_stats', return_value={'total': 20_000_000}), \
+                    mock.patch.object(pipeline, 'detect_mode', return_value='genome'):
+                self.assertIsNone(cli._auto_four_reference_keys(SimpleNamespace(**dict(base, clade='teleost')), lib))
+                self.assertIsNone(cli._auto_four_reference_keys(SimpleNamespace(**dict(base, gene=None)), lib))
+
+    def test_merge_panel_outputs(self):
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / 'out'
+            panel = Path(td) / 'panel'
+            (out / 'figures').mkdir(parents=True)
+            (panel / 'figures').mkdir(parents=True)
+            (panel / 'figures' / 'multi_tbx4_vista.svg').write_text('<svg/>')
+            (panel / 'quickmap_report.md').write_text('# report')
+            (panel / 'quickmap_report.log').write_text('report')
+            cli._merge_panel_outputs(str(out), str(panel))
+            self.assertTrue((out / 'figures' / 'multi_tbx4_vista.svg').is_file())
+            self.assertTrue((out / 'four_reference_report.md').is_file())
+            self.assertTrue((out / 'four_reference_report.log').is_file())
 
 
 class LegacyFolderRouting(unittest.TestCase):

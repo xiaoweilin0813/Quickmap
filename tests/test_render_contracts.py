@@ -74,7 +74,8 @@ class RenderContracts(unittest.TestCase):
                     self.assertEqual(len(hatches), int(visible))
                     self.assertEqual('Assembly gap' in labels, visible)
                     if visible:
-                        self.assertAlmostEqual(hatches[0].get_width(), 0.96 * 3000 / 146280)
+                        # Visible window is target +/-1 flanking genes: q span 2042810..2120190.
+                        self.assertAlmostEqual(hatches[0].get_width(), 0.96 * 3000 / 77380)
 
     def test_isolated_observation_visible_without_an_artificial_peak(self):
         _, ax = self.plt.subplots()

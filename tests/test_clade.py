@@ -71,7 +71,7 @@ class EntryTest(unittest.TestCase):
                 try: code=cli.main(['--clade','teleost','-g','tbx4','q.fa','--ref-dir',d,'-o',str(Path(d)/'out')])
                 except SystemExit as e:code=e.code
             self.assertEqual(code,2)
-            self.assertIn('ref download --clade teleost',err.getvalue())
+            self.assertIn('ref download teleost',err.getvalue())
             self.assertFalse((Path(d)/'out').exists())
 
     def test_clade_rejects_unsupported_explicit_style(self):
