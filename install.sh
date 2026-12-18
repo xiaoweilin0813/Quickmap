@@ -109,12 +109,26 @@ for tool in miniprot minimap2 lastz sdust curl; do
 done
 if [ -n "$MISSING" ]; then
   echo "Missing external tools:$MISSING" >&2
-  echo "Recommended (Linux/macOS with conda/mamba): bash install.sh --conda" >&2
+  echo "Recommended (Linux with mamba/conda): bash install.sh --conda" >&2
   echo "Or install miniprot, minimap2, LASTZ, sdust, curl via conda-forge/bioconda or your package manager." >&2
   exit 1
 fi
+# Install a `quickmap` command into ~/.local/bin so it can be run from any directory.
+BIN_DIR="$HOME/.local/bin"
+mkdir -p "$BIN_DIR"
+cat > "$BIN_DIR/quickmap" <<EOF
+#!/usr/bin/env bash
+exec "$PY" "$ROOT/quickmap" "\$@"
+EOF
+chmod +x "$BIN_DIR/quickmap" "$ROOT/quickmap"
 echo "Installation complete."
 echo "Interpreter: $PY"
+echo "Command installed: $BIN_DIR/quickmap"
+case ":$PATH:" in
+  *":$BIN_DIR:"*) ;;
+  *) echo "Add this line to ~/.bashrc: export PATH=\"$BIN_DIR:\$PATH\"" ;;
+esac
 echo "Next steps:"
-echo "  bash $ROOT/quickmap3 --help"
-echo "  bash $ROOT/quickmap3 ref download --clade teleost"
+echo "  export PATH=\"$BIN_DIR:\$PATH\"   # if quickmap is not yet on PATH"
+echo "  quickmap --help"
+echo "  quickmap ref download teleost"

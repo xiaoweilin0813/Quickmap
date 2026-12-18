@@ -1,0 +1,97 @@
+<p align="center">
+  <img src="docs/images/quickmap_logo.svg" alt="Quickmap" width="520">
+</p>
+
+# quickmap-preview
+
+Quickmap 把参考基因模型的蛋白映射到查询基因组，检查局部基因顺序，并绘制目标基因的保守性轨道。目标是输入简单、出图清楚。
+
+版本：`preview`
+
+- 仅支持 Linux，暂不支持 Windows。
+- 作者：Weilin Xiao（xiaoweilin21@mails.ucas.ac.cn）
+- 项目：https://github.com/xiaoweilin0813/Quickmap
+- 许可：MIT（见 [LICENSE](LICENSE)）
+- English README: [README.md](README.md)
+
+## 安装
+
+```bash
+git clone https://github.com/xiaoweilin0813/Quickmap.git
+cd Quickmap
+bash install.sh
+export PATH="$HOME/.local/bin:$PATH"   # 写入 ~/.bashrc 一次即可
+quickmap ref download teleost
+```
+
+`install.sh` 会在项目目录创建本地环境。有 mamba 或 conda 时，会按 `environment.yml` 安装 Python 和外部工具；没有 conda 时会创建 Python venv，缺少的工具按检查提示安装。参考基因组在首次使用时从 NCBI 下载。
+
+要求：Linux、Python 3.10 或更高版本、支持符号链接的文件系统。用到的外部工具见[外部工具](#外部工具)。
+
+## 运行
+
+```bash
+# 基因组输入。-g 指定目标基因；参考选择与四参考比较自动完成。
+quickmap -g tbx4 HER.genome.fa -o out_her
+
+# 多个查询基因组放在一个文件夹。
+quickmap -g tbx4 genomes_dir/ -o out_multi
+
+# 短 DNA 窗口。-g 可省略，窗口中的基因自动识别。
+quickmap window.fa -o out_window
+```
+
+常用参数：
+
+| 参数 | 作用 |
+| --- | --- |
+| `-g, --gene` | 目标基因名，例如 `tbx4` 或 `tbx4,fgf1`；基因组输入必需。 |
+| `--ref` | 可选，指定参考物种；省略时按序列距离自动选择。 |
+| `-o, --out` | 输出目录，默认 `quickmap_output`。 |
+| `--threads` | 线程数，默认 `min(8, CPU)`。 |
+| `--query-list` | 可选，每行标签与基因组路径的 TSV；也可以直接给基因组文件夹。 |
+| `-h, --help` | 完整参数说明。 |
+
+基因组输入时，Quickmap 会运行常规的投影与共线性分析；已安装四套硬骨鱼参考基因组时，还会自动运行四参考比较 VISTA。参考物种按查询基因组的 Mash 距离选择。`--clade teleost` 仅为兼容旧命令保留，不再需要填写。
+
+## 图表
+
+每次运行会在 `figures/` 输出 PDF、SVG 和 PNG 图，在根目录生成 `quickmap_report.md` 与 `quickmap_report.log`，在 `summary/` 输出表格，在 `result.json` 输出结构化结果。
+
+海马基因组 tbx4 位点与四套硬骨鱼参考的 VISTA 比较，按距离自动选择三刺鱼为参考：
+
+![tbx4 four-reference VISTA](docs/images/tbx4_vista.svg)
+
+tbx4 基因组坐标微共线性图，只显示目标基因及其左右相邻各一个基因：
+
+![tbx4 genomic synteny](docs/images/tbx4_synteny_genomic.svg)
+
+基因顺序示意图：
+
+![tbx4 schematic synteny](docs/images/tbx4_synteny.svg)
+
+## 外部工具
+
+Quickmap 调用或遵循下列工具，源码树不包含这些工具，它们保留各自许可。
+
+| 工具 | 作用 | 代码仓库 |
+| --- | --- | --- |
+| TOGA / TOGA2 | 直系同源与基因丢失分类框架，丢失与同源分类沿用该框架 | https://github.com/hillerlab/TOGA2 ，https://github.com/hillerlab/TOGA |
+| miniprot | 蛋白到基因组比对 | https://github.com/lh3/miniprot |
+| minimap2 | 局部核苷酸比对 | https://github.com/lh3/minimap2 |
+| LASTZ | 保守性轨道所需的成对比对 | https://github.com/lastz/lastz |
+| sdust | 低复杂度屏蔽 | https://github.com/lh3/sdust |
+| Poppler（`pdfunite`，可选） | 合并单基因 PDF | https://gitlab.freedesktop.org/poppler/poppler |
+| NumPy | 数组运算 | https://github.com/numpy/numpy |
+| Matplotlib | 图形导出 | https://github.com/matplotlib/matplotlib |
+
+基因丢失与直系同源分类沿用 TOGA/TOGA2 的分类方案。当前 Rust 引擎 `qmfast` 直接完成这些判定，不运行 TOGA2 流程。
+
+使用基因丢失结果时请引用：
+
+- Kirilenko BM 等. Integrating gene annotation with orthology inference at scale. *Science* 2023;380(6643):eabn3107. doi:10.1126/science.abn3107
+- Malovichko Y 等. Accurate, comprehensive gene annotation and ortholog identification across thousands of vertebrate genomes with TOGA2. *bioRxiv* 2026. doi:10.64898/2026.06.30.735536
+
+## 引用与联系
+
+引用 Quickmap：Weilin Xiao, Quickmap (quickmap-preview), https://github.com/xiaoweilin0813/Quickmap；同时引用本次运行实际使用的上述工具。依赖声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。联系：xiaoweilin21@mails.ucas.ac.cn

@@ -15,11 +15,12 @@ those components.
 
 | Component | Role in Quickmap | License / distribution terms | Project / citation |
 |---|---|---|---|
+| TOGA / TOGA2 | Orthology and gene-loss classification framework followed by qmfast loss/orthology calls; TOGA2 is not executed or bundled | MIT (TOGA/TOGA2 software; not bundled) | https://github.com/hillerlab/TOGA2 and https://github.com/hillerlab/TOGA — Kirilenko BM et al. Integrating gene annotation with orthology inference at scale. *Science* 2023;380(6643):eabn3107. doi:10.1126/science.abn3107; Malovichko Y et al. Accurate, comprehensive gene annotation and ortholog identification across thousands of vertebrate genomes with TOGA2. *bioRxiv* 2026. doi:10.64898/2026.06.30.735536. |
 | miniprot | Protein-to-genome alignment invoked by qmfast | MIT | https://github.com/lh3/miniprot — Li H. Protein-to-genome alignment with miniprot. *Bioinformatics* 2023;39(1):btad014. |
 | minimap2 | Local nucleotide alignment in secondary locus validation | MIT | https://github.com/lh3/minimap2 — Li H. Minimap2: pairwise alignment for nucleotide sequences. *Bioinformatics* 2018;34(18):3094-3100. |
 | LASTZ | Pairwise local alignment for comparative VISTA/conservation profiles | MIT | https://github.com/lastz/lastz — Harris RS. Improved pairwise alignment of genomic DNA. PhD thesis, Pennsylvania State University, 2007. |
 | sdust | Low-complexity masking for the conservation sensitivity audit | MIT | https://github.com/lh3/sdust — Li H. sdust (symmetric DUST low-complexity masker). |
-| Poppler utilities (`pdfunite`, optional) | Merging per-gene PDF pages into a combined projection figure | GPL-2.0 / GPL-3.0 (external executable, invoked only as a separate process; not linked into Quickmap) | https://poppler.freedesktop.org — Poppler PDF utilities project. If you redistribute a combined binary package that includes Poppler, comply with its GPL terms; the Quickmap source distribution does not include Poppler. |
+| Poppler utilities (`pdfunite`, optional) | Merging per-gene PDF pages into a combined projection figure | GPL-2.0 / GPL-3.0 (external executable, invoked only as a separate process; not linked into Quickmap) | https://gitlab.freedesktop.org/poppler/poppler — Poppler PDF utilities project. If you redistribute a combined binary package that includes Poppler, comply with its GPL terms; the Quickmap source distribution does not include Poppler. |
 | curl | Downloading reference genome/annotation files from NCBI | curl license (MIT-like) | https://curl.se — used only as an external download utility. |
 
 Quickmap's optional Mash-distance estimator is implemented inside `qmfast`

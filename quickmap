@@ -9,15 +9,13 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 # Re-exec inside the local project environment when present (install.sh).
 if os.environ.get('QUICKMAP_NO_REEXEC', '') != '1':
     for cand in (os.path.join(ROOT, '.conda-env', 'bin', 'python'),
-                 os.path.join(ROOT, '.venv', 'bin', 'python'),
-                 os.path.join(ROOT, '.conda-env', 'Scripts', 'python.exe'),
-                 os.path.join(ROOT, '.venv', 'Scripts', 'python.exe')):
+                 os.path.join(ROOT, '.venv', 'bin', 'python')):
         if os.path.isfile(cand):
             os.environ['QUICKMAP_NO_REEXEC'] = '1'
             os.environ['PATH'] = os.path.dirname(cand) + os.pathsep + os.environ.get('PATH', '')
             os.execv(cand, [cand, os.path.abspath(__file__)] + sys.argv[1:])
 
-for sub in ('.conda-env/bin', '.conda-env/Scripts', '.venv/bin', '.venv/Scripts'):
+for sub in ('.conda-env/bin', '.venv/bin'):
     p = os.path.join(ROOT, sub)
     if os.path.isdir(p) and p not in os.environ.get('PATH', '').split(os.pathsep):
         os.environ['PATH'] = p + os.pathsep + os.environ.get('PATH', '')
