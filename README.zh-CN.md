@@ -4,18 +4,9 @@
 
 # quickmap-preview
 
-```mermaid
-flowchart TB
-    Q{基因数量？}
-    Q -->|多个基因| B[批量基因丢失分析]
-    B --> T[TOGA / TOGA2]
-    T --> TR[全基因组基因丢失筛选]
-    Q -->|单个或少数基因| S[单基因快速判断与可视化]
-    S --> K[Quickmap]
-    K --> P[投影图]
-    K --> Y[共线性图]
-    K --> V[VISTA 图]
-```
+<p align="center">
+  <img src="docs/images/quickmap-flowchart.jpg" alt="批量基因丢失分析使用 TOGA/TOGA2；单基因快速判断与可视化使用 Quickmap" width="100%">
+</p>
 
 批量做基因丢失分析使用 TOGA / TOGA2；聚焦单个基因的快速判断和可视化使用 Quickmap。
 

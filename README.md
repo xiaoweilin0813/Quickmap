@@ -4,18 +4,9 @@
 
 # quickmap-preview
 
-```mermaid
-flowchart TB
-    Q{How many genes?}
-    Q -->|Many genes| B[Batch gene loss analysis]
-    B --> T[TOGA / TOGA2]
-    T --> TR[Genome-wide gene loss screen]
-    Q -->|One or a few genes| S[Single-gene quick analysis]
-    S --> K[Quickmap]
-    K --> P[Projection]
-    K --> Y[Synteny]
-    K --> V[VISTA]
-```
+<p align="center">
+  <img src="docs/images/quickmap-flowchart.jpg" alt="TOGA2 for batch gene loss analysis; Quickmap for single-gene analysis and visualization" width="100%">
+</p>
 
 Batch gene loss analysis uses TOGA / TOGA2. Focused single-gene assessment and figures use Quickmap.
 
