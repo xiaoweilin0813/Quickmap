@@ -18,5 +18,5 @@ Gene loss and orthology classes follow the TOGA/TOGA2 classification framework. 
 ## Validation
 
 - Tested with seahorse (HER) genome `tbx4`: projection, microsynteny and four-reference VISTA figures are included in `docs/images/` and the validation archive.
-- Local test suite: 103 tests run, 102 passed and one POSIX fork test skipped on the development host.
+- Local test suite: 104 tests run, 103 passed and one POSIX fork test skipped on the development host.
 - Fresh directory deployment was tested earlier with `install.sh --venv` and a 50 kb window run; final packaging is built from the same files.

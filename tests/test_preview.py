@@ -155,7 +155,7 @@ class PreviewReport(unittest.TestCase):
             md = Path(paths[0]).read_text(encoding='utf-8')
             log = Path(paths[1]).read_text(encoding='utf-8')
             for token in ('quickmap-preview', version.PROJECT_URL, version.CONTACT_EMAIL,
-                          'Publication-grade Methods', 'LASTZ', 'miniprot', 'THIRD_PARTY_NOTICES.md',
+                          'Publication-grade Methods', 'LASTZ', 'miniprot', 'TOGA2', 'THIRD_PARTY_NOTICES.md',
                           'tbx4', 'premature_stop', 'MIT License'):
                 self.assertIn(token, md)
             self.assertNotIn('## ', log)
@@ -247,6 +247,28 @@ class AutoFourReference(unittest.TestCase):
             self.assertTrue((out / 'figures' / 'multi_tbx4_vista.svg').is_file())
             self.assertTrue((out / 'four_reference_report.md').is_file())
             self.assertTrue((out / 'four_reference_report.log').is_file())
+
+
+class PreviewDocsContract(unittest.TestCase):
+    def test_readme_is_concise_english_without_old_version(self):
+        root = Path(__file__).resolve().parents[1]
+        en = (root / 'README.md').read_text(encoding='utf-8')
+        zh = (root / 'README.zh-CN.md').read_text(encoding='utf-8')
+        for text in (en, zh):
+            self.assertIn('quickmap_logo.svg', text)
+            self.assertIn('TOGA2', text)
+            self.assertIn('tbx4_vista.svg', text)
+            self.assertIn('tbx4_synteny_genomic.svg', text)
+            self.assertNotIn('3.6.3', text)
+            self.assertNotIn('bash quickmap3', text)
+        self.assertNotIn('## Performance', en)
+        self.assertNotIn('## Methods', en)
+        self.assertNotIn('## Known limitations', en)
+        self.assertFalse((root / 'README.en.md').exists())
+        self.assertFalse((root / 'quickmap.bat').exists())
+        install = (root / 'install.sh').read_text(encoding='utf-8')
+        self.assertIn('$HOME/.local/bin', install)
+        self.assertIn('$BIN_DIR/quickmap', install)
 
 
 class LegacyFolderRouting(unittest.TestCase):
