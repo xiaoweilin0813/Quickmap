@@ -1,0 +1,14 @@
+name: quickmap-preview
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python>=3.10
+  - numpy>=1.24
+  - matplotlib>=3.6
+  - miniprot>=0.13
+  - minimap2>=2.26
+  - lastz>=1.04
+  - sdust
+  - poppler
+  - curl

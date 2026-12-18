@@ -1,0 +1,10 @@
+#!/bin/bash
+# Quickmap launcher (quickmap-preview)
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ -n "${QUICKMAP_PYTHON:-}" ]; then PY="$QUICKMAP_PYTHON"
+elif [ -x "$DIR/.conda-env/bin/python" ]; then PY="$DIR/.conda-env/bin/python"
+elif [ -x "$DIR/.venv/bin/python" ]; then PY="$DIR/.venv/bin/python"
+elif [ -n "${QUICKMAP3_PYTHON:-}" ]; then PY="$QUICKMAP3_PYTHON"
+else PY="python3"; fi
+if ! command -v "$PY" >/dev/null 2>&1 && [ ! -x "$PY" ]; then PY=python; fi
+exec "$PY" "$DIR/quickmap" "$@"

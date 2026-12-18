@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""quickmap-preview user-facing launcher with banner and friendly errors."""
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+
+# Re-exec inside the local project environment when present (install.sh).
+if os.environ.get('QUICKMAP_NO_REEXEC', '') != '1':
+    for cand in (os.path.join(ROOT, '.conda-env', 'bin', 'python'),
+                 os.path.join(ROOT, '.venv', 'bin', 'python'),
+                 os.path.join(ROOT, '.conda-env', 'Scripts', 'python.exe'),
+                 os.path.join(ROOT, '.venv', 'Scripts', 'python.exe')):
+        if os.path.isfile(cand):
+            os.environ['QUICKMAP_NO_REEXEC'] = '1'
+            os.environ['PATH'] = os.path.dirname(cand) + os.pathsep + os.environ.get('PATH', '')
+            os.execv(cand, [cand, os.path.abspath(__file__)] + sys.argv[1:])
+
+for sub in ('.conda-env/bin', '.conda-env/Scripts', '.venv/bin', '.venv/Scripts'):
+    p = os.path.join(ROOT, sub)
+    if os.path.isdir(p) and p not in os.environ.get('PATH', '').split(os.pathsep):
+        os.environ['PATH'] = p + os.pathsep + os.environ.get('PATH', '')
+
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+
+def main():
+    from qm3.cli import main as cli_main
+    args = sys.argv[1:]
+    show_banner = args not in (['--version'], ['-V'])
+    if show_banner and os.environ.get('QUICKMAP_NO_BANNER', '').strip().lower() not in ('1', 'true', 'yes', 'on'):
+        from qm3.banner import print_banner
+        print_banner()
+    try:
+        return cli_main()
+    except KeyboardInterrupt:
+        sys.stderr.write('\nInterrupted.\n')
+        return 130
+    except SystemExit:
+        raise
+    except Exception as exc:
+        sys.stderr.write('ERROR: %s\n' % exc)
+        sys.stderr.write('Run "quickmap --help" for usage, or see ' +
+                         'https://github.com/xiaoweilin0813/Quickmap\n')
+        return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main())
