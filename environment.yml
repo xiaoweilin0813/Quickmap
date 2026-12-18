@@ -10,5 +10,4 @@ dependencies:
   - minimap2>=2.26
   - lastz>=1.04
   - sdust
-  - poppler
   - curl

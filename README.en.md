@@ -19,14 +19,14 @@ Requirements: Linux/macOS (recommended) or Windows, Python 3.10+. The external t
 
 ```bash
 cd quickmap-preview
-bash install.sh            # with mamba/conda: creates .conda-env (Python + miniprot + minimap2 + LASTZ + sdust + poppler + curl)
+bash install.sh            # with mamba/conda: creates .conda-env (Python + miniprot + minimap2 + LASTZ + sdust + curl)
 # or Python-only environment (external tools already installed):
 bash install.sh --venv
 # check only:
 bash install.sh --check
 ```
 
-- Without conda/mamba: run `bash install.sh --venv` and install miniprot, minimap2, LASTZ, sdust and curl with your package manager or conda-forge/bioconda as indicated by `install.sh --check` (`pdfunite` from Poppler is optional).
+- Without conda/mamba: run `bash install.sh --venv` and install miniprot, minimap2, LASTZ, sdust and curl with your package manager or conda-forge/bioconda as indicated by `install.sh --check` (`pdfunite` from Poppler is an optional system tool for merging PDFs and is not installed into .conda-env).
 - `qmfast` is a Rust engine. The release archive ships a prebuilt Linux x86_64 `bin/qmfast`; the GitHub source repository does not include build products, and `install.sh` builds it with `cargo build --release` when missing and cargo is available. Manual build:
   ```bash
   cd rust/qmfast && cargo build --release && cp target/release/qmfast ../../bin/qmfast

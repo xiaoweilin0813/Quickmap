@@ -20,14 +20,14 @@
 ```bash
 # 解压源码包后进入目录
 cd quickmap-preview
-bash install.sh            # 有 mamba/conda 时创建 .conda-env 并安装 Python + miniprot + minimap2 + LASTZ + sdust + poppler + curl
+bash install.sh            # 有 mamba/conda 时创建 .conda-env 并安装 Python + miniprot + minimap2 + LASTZ + sdust + curl
 # 或者仅安装 Python 依赖到 .venv（外部工具已自行安装时）:
 bash install.sh --venv
 # 只检查环境:
 bash install.sh --check
 ```
 
-- 若没有 conda/mamba：可使用 `bash install.sh --venv`，再按 `install.sh --check` 的提示通过系统包管理器/conda-forge/bioconda 安装 miniprot、minimap2、LASTZ、sdust、curl（poppler 的 pdfunite 可选）。
+- 若没有 conda/mamba：可使用 `bash install.sh --venv`，再按 `install.sh --check` 的提示通过系统包管理器/conda-forge/bioconda 安装 miniprot、minimap2、LASTZ、sdust、curl（poppler 的 pdfunite 为可选合并 PDF 工具，不装入 .conda-env，可按系统单独安装）。
 - `qmfast` 为 Rust 引擎：发行包提供 Linux x86_64 预编译 `bin/qmfast`；GitHub 源码仓库不含编译产物，缺失且本机有 cargo 时 `install.sh` 会自动执行 `cargo build --release`。也可手动构建：
   ```bash
   cd rust/qmfast && cargo build --release && cp target/release/qmfast ../../bin/qmfast
