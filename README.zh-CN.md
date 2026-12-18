@@ -4,6 +4,27 @@
 
 # quickmap-preview
 
+```mermaid
+flowchart TB
+    Q{"基因数量？"}
+    Q -->|"多个基因"| B["批量基因丢失分析"]
+    B --> T["TOGA / TOGA2"]
+    T --> TR["全基因组基因丢失筛选"]
+    Q -->|"单个或少数基因"| S["单基因快速判断与可视化"]
+    S --> K["Quickmap"]
+    K --> P["投影图"]
+    K --> Y["共线性图"]
+    K --> V["VISTA 图"]
+    classDef decision fill:#152536,color:#ffffff,stroke:#152536,stroke-width:1px;
+    classDef batch fill:#e8f4f5,color:#152536,stroke:#1F6F78,stroke-width:1px;
+    classDef quick fill:#eef1ff,color:#152536,stroke:#5555ff,stroke-width:1px;
+    class Q decision;
+    class B,T,TR batch;
+    class S,K,P,Y,V quick;
+```
+
+批量做基因丢失分析使用 TOGA / TOGA2；聚焦单个基因的快速判断和可视化使用 Quickmap。
+
 Quickmap 把参考基因模型的蛋白映射到查询基因组，检查局部基因顺序，并绘制目标基因的保守性轨道。目标是输入简单、出图清楚。
 
 版本：`preview`

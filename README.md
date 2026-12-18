@@ -2,7 +2,28 @@
   <img src="docs/images/quickmap_logo.svg" alt="Quickmap" width="520">
 </p>
 
-# quickmap
+# quickmap-preview
+
+```mermaid
+flowchart TB
+    Q{"How many genes?"}
+    Q -->|"Many genes"| B["Batch gene loss analysis"]
+    B --> T["TOGA / TOGA2"]
+    T --> TR["Genome-wide gene loss screen"]
+    Q -->|"One or a few genes"| S["Single-gene quick analysis"]
+    S --> K["Quickmap"]
+    K --> P["Projection"]
+    K --> Y["Synteny"]
+    K --> V["VISTA"]
+    classDef decision fill:#152536,color:#ffffff,stroke:#152536,stroke-width:1px;
+    classDef batch fill:#e8f4f5,color:#152536,stroke:#1F6F78,stroke-width:1px;
+    classDef quick fill:#eef1ff,color:#152536,stroke:#5555ff,stroke-width:1px;
+    class Q decision;
+    class B,T,TR batch;
+    class S,K,P,Y,V quick;
+```
+
+Batch gene loss analysis uses TOGA / TOGA2. Focused single-gene assessment and figures use Quickmap.
 
 Quickmap maps proteins from a reference gene model onto a query genome, checks local gene order, and draws conservation tracks for a target gene. It is built for simple input and clear figures.
 
