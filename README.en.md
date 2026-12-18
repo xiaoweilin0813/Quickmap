@@ -73,7 +73,7 @@ On Windows use `python quickmap ...` or `quickmap.bat ...`.
 ## 2. Simplified inputs and options
 
 - `--ref` is optional: window mode uses a protein 6-mer prefilter; genome/panel mode uses genome-wide Mash distance. If supplied it is used (for `--clade` it must belong to the four-species panel).
-- Folder input: the positional input of `--clade` or `--query-list` may be a folder of genome FASTA files (`.fa/.fasta/.fna/.fa.gz/.fasta.gz/.fna.gz`, etc.). Labels are filename stems; duplicate labels are rejected; genome-scale and duplicate-assembly checks still apply.
+- Folder input: the positional input of `--clade` or `--query-list` may be a folder of genome FASTA files (`.fa/.fasta/.fna/.fa.gz/.fasta.gz/.fna.gz`, etc.). In legacy mode (`quickmap -g tbx4 genomes_dir/`), a folder containing >=2 genome FASTAs automatically routes to the multi-query comparative mode (requires `-g`). Labels are filename stems; duplicate labels are rejected; genome-scale and duplicate-assembly checks still apply.
 - Parallel distance inference: in `--clade`, each query `qmfast sketch` runs concurrently within the thread budget and results preserve input query order. In `--query-list` multi-query runs, per-query projection/validation within each gene also runs concurrently.
 - `-g` is required only for genome mode; window mode auto-detects genes from the reference proteome when omitted.
 - All available figures are produced in one run: `--synteny-layout` defaults to `both` (schematic and genomic microsynteny), `--validate-loss` defaults to `all` (flanking synteny/VISTA validation for every gene), and `--clade` outputs journal main, `_full` and `_target` figures.

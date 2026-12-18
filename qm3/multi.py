@@ -112,7 +112,10 @@ def run_multi_query(args):
     os.makedirs(workdir, exist_ok=True)
     tools = Tools()
     lib = RefLibrary(getattr(args, 'ref_dir', None), tools)
-    rows = read_query_manifest(args.query_list)
+    manifest_path = getattr(args, 'query_list', None) or getattr(args, 'input', None)
+    if not manifest_path:
+        raise RuntimeError('Multi-query mode requires --query-list or a folder of genome FASTAs')
+    rows = read_query_manifest(manifest_path)
     # reference species
     if getattr(args, 'ref', None):
         row_ref = lib.resolve(args.ref)

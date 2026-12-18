@@ -75,7 +75,7 @@ Windows 可用 `python quickmap ...` 或 `quickmap.bat ...`。
 ## 2. 输入与参数简化
 
 - `--ref` 可选：窗口模式用蛋白 6-mer 预筛选、基因组/四参考面板用全基因组 Mash 距离自动选参考；若指定则使用指定参考（`--clade` 中必须属于该面板四物种）。
-- 输入文件夹：`--clade` 的位置参数或 `--query-list` 可直接给包含多个基因组 FASTA（`.fa/.fasta/.fna/.fa.gz/.fasta.gz/.fna.gz` 等）的文件夹；按文件名去扩展名作为 query 标签，重复标签报错；基因组规模检查与重复组装检查照常执行。
+- 输入文件夹：`--clade` 的位置参数或 `--query-list` 可直接给包含多个基因组 FASTA（`.fa/.fasta/.fna/.fa.gz/.fasta.gz/.fna.gz` 等）的文件夹；legacy 模式（`quickmap -g tbx4 genomes_dir/`）检测到文件夹内有 ≥2 个基因组 FASTA 时也会自动进入多 query 比较模式（需 `-g`）；按文件名去扩展名作为 query 标签，重复标签报错；基因组规模检查与重复组装检查照常执行。
 - 多 query 距离推断并行：`--clade` 中对每个 query 的 `qmfast sketch` 在总线程预算内并行执行，输出顺序与输入 query 顺序一致；多 query 比较（`--query-list`）中每个基因内各 query 的投影+验证也并行执行。
 - `-g` 仅在基因组模式必须；窗口模式省略 `-g` 时自动从参考蛋白组识别窗口中的基因。
 - 一次运行输出全部可用图表：`--synteny-layout` 默认 `both`（同时输出 schematic 与 genomic 两种微共线性图），`--validate-loss` 默认 `all`（全部基因运行二级侧翼共线性/VISTA 保守性验证）；`--clade` 默认一次输出 journal 主图、`_full` 与 `_target`。无需用户自选图型/风格。

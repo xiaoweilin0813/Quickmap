@@ -212,6 +212,25 @@ def discover_inputs(directory, explicit=None):
     return dna, protein
 
 
+def legacy_multi_query_rows(directory, cache_dir=None):
+    """Return manifest rows when directory holds >=2 genome-scale DNA FASTAs."""
+    if not directory or not os.path.isdir(directory):
+        return None
+    try:
+        from .multi import read_query_manifest
+        rows = read_query_manifest(directory)
+    except Exception:
+        return None
+    if len(rows) < 2:
+        return None
+    try:
+        if not all(detect_mode(fasta_stats(r['genome'], cache_dir=cache_dir)) == 'genome' for r in rows):
+            return None
+    except Exception:
+        return None
+    return rows
+
+
 def ensure_plain_fasta(path, workdir):
     if not path.endswith('.gz'):
         return path
@@ -532,6 +551,10 @@ def run_pipeline(args):
 
     # ---- output dir ----
     explicit_input = getattr(args, 'input', None)
+    if explicit_input:
+        explicit_input = os.path.abspath(explicit_input)
+        if not os.path.exists(explicit_input):
+            raise RuntimeError('Input path not found: %s' % explicit_input)
     if getattr(args, 'out', None):
         outdir = os.path.abspath(args.out)
     elif explicit_input and os.path.isdir(explicit_input):
@@ -544,16 +567,24 @@ def run_pipeline(args):
     os.makedirs(workdir, exist_ok=True)
     os.makedirs(logdir, exist_ok=True)
 
+    # Multiple genome FASTA files supplied as a folder -> multi-query comparative mode.
+    mrows = legacy_multi_query_rows(explicit_input, cache_dir=cache_dir) if explicit_input else None
+    if mrows:
+        from .multi import run_multi_query
+        if not getattr(args, 'gene', None):
+            raise RuntimeError('Multi-query genome folder requires -g GENE (e.g. -g tbx4)')
+        if not getattr(args, 'out', None):
+            args.out = outdir
+        log('Input folder contains %d genome assemblies -> multi-query comparative mode' % len(mrows))
+        return run_multi_query(args)
+
     # ---- discover inputs & mode ----
     search_dir = os.getcwd()
     if explicit_input:
-        explicit_input = os.path.abspath(explicit_input)
         if os.path.isdir(explicit_input):
             search_dir = explicit_input
         elif os.path.isfile(explicit_input):
             search_dir = os.path.dirname(explicit_input)
-        else:
-            raise RuntimeError('Input path not found: %s' % explicit_input)
     dna_path, auto_protein = discover_inputs(search_dir, explicit_input if explicit_input and os.path.isfile(explicit_input) else None)
     if auto_protein and explicit_input and os.path.isfile(explicit_input):
         # Avoid picking an unrelated protein FASTA from a shared directory when an

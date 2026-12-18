@@ -160,5 +160,26 @@ class PreviewReport(unittest.TestCase):
             self.assertIn('Publication-grade Methods', log)
 
 
+class LegacyFolderRouting(unittest.TestCase):
+    def test_genome_folder_routes_only_for_multiple_genome_fastas(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td)
+            for name in ('A.fa', 'B.fa'):
+                (p / name).write_text('>' + name + '\n' + ('ACGTN' * 1000) + '\n')
+            genome_stats = {'sizes': {'c': 20_000_000}, 'total': 20_000_000, 'max_contig': 20_000_000, 'n_contigs': 1}
+            with mock.patch.object(pipeline, 'fasta_stats', return_value=genome_stats), \
+                    mock.patch.object(pipeline, 'detect_mode', return_value='genome'):
+                rows = pipeline.legacy_multi_query_rows(td)
+                self.assertEqual([x['label'] for x in rows], ['A', 'B'])
+            window_stats = {'sizes': {'c': 5000}, 'total': 5000, 'max_contig': 5000, 'n_contigs': 1}
+            with mock.patch.object(pipeline, 'fasta_stats', return_value=window_stats), \
+                    mock.patch.object(pipeline, 'detect_mode', return_value='window'):
+                self.assertIsNone(pipeline.legacy_multi_query_rows(td))
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td)
+            (p / 'only.fa').write_text('>c\n' + ('ACGTN' * 1000) + '\n')
+            self.assertIsNone(pipeline.legacy_multi_query_rows(td))
+
+
 if __name__ == '__main__':
     unittest.main()
