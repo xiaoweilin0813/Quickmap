@@ -10,7 +10,7 @@
 
 Batch gene loss analysis uses TOGA / TOGA2. Focused single-gene assessment and figures use Quickmap.
 
-Quickmap maps proteins from a reference gene model onto a query genome, checks local gene order, and draws conservation tracks for a target gene. It is built for simple input and clear figures.
+Quickmap projects proteins from a reference gene model onto a query genome. It does not run whole-genome all-vs-all alignment: it works only on the target gene locus window, checks local gene order, and draws conservation tracks for the target gene. The goal is simple input and clear figures.
 
 Version: `preview`
 
