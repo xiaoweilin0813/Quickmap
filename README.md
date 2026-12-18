@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://github.com/xiaoweilin0813/Quickmap"><img alt="release" src="https://img.shields.io/badge/release-preview-orange"></a>
-  <a href="#install-with-conda"><img alt="conda" src="https://img.shields.io/badge/conda-preview-brightgreen"></a>
+  <a href="#install-with-conda"><img alt="conda" src="https://img.shields.io/badge/conda-coming%20soon-yellow"></a>
   <a href="https://github.com/xiaoweilin0813/Quickmap/actions"><img alt="CI" src="https://img.shields.io/badge/CI-no%20status-lightgrey"></a>
   <a href="https://doi.org/10.1038/nature20595"><img alt="paper" src="https://img.shields.io/badge/paper-10.1038%2Fnature20595-blue"></a>
 </p>
@@ -21,13 +21,15 @@ Quickmap projects proteins from a reference gene model onto a query genome. It d
 
 Version: `preview`
 
-- Linux only. Windows is not supported.
-- Author: Weilin Xiao (xiaoweilin21@mails.ucas.ac.cn)
-- Project: https://github.com/xiaoweilin0813/Quickmap
-- License: MIT (see [LICENSE](LICENSE))
+- Linux only. Windows support is planned for a future release.
 - Chinese README: [README.zh-CN.md](README.zh-CN.md)
 
+> [!WARNING]
+> This is a preview release. Some features may be unstable; please use it with caution. We greatly appreciate your feedback.
+
 ## Install
+
+### Install from source
 
 ```bash
 git clone https://github.com/xiaoweilin0813/Quickmap.git
@@ -41,26 +43,27 @@ quickmap ref download teleost
 
 Requirements: Linux, Python 3.10 or newer, and a filesystem that supports symbolic links. The tools used by Quickmap are listed under [External tools](#external-tools).
 
-### Install with conda
+<a id="install-with-conda"></a>
+### Install with conda (coming in a future release; mamba recommended)
 
-The conda package and command are both named `quickmap`. Add the local channel from the release archive once (or use BioConda/conda-forge after the package is published), then run:
+Public conda packages are not published yet. The recipe is in `conda/recipe`, and a local preview channel is included in the release archive. Once the package is in a configured channel (BioConda/conda-forge in a future release, or the local channel now), install it with mamba or conda:
 
 ```bash
-conda config --add channels conda-forge
-conda config --add channels bioconda
-conda config --add channels file:///path/to/quickmap-preview/conda-channel
-conda install quickmap
+mamba config --add channels conda-forge
+mamba config --add channels bioconda
+mamba config --add channels file:///path/to/quickmap-preview/conda-channel
+mamba install quickmap   # conda install quickmap also works
 ```
 
-To build the package from this repository:
+To build from source:
 
 ```bash
-conda install -c conda-forge conda-build
+mamba install -c conda-forge conda-build
 conda build conda/recipe
-conda install --use-local quickmap
+mamba install --use-local quickmap
 ```
 
-The installed command uses `~/.quickmap/refs` and `~/.quickmap/cache` by default; override them with `QUICKMAP3_REF_DIR` and `QUICKMAP3_CACHE_DIR`. The package is currently ready for local channel builds and BioConda/conda-forge submission; it is not yet published on BioConda.
+The installed command uses `~/.quickmap/refs` and `~/.quickmap/cache` by default; override them with `QUICKMAP3_REF_DIR` and `QUICKMAP3_CACHE_DIR`.
 
 ## Run
 

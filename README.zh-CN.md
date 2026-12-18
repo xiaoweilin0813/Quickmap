@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://github.com/xiaoweilin0813/Quickmap"><img alt="release" src="https://img.shields.io/badge/release-preview-orange"></a>
-  <a href="#install-with-conda"><img alt="conda" src="https://img.shields.io/badge/conda-preview-brightgreen"></a>
+  <a href="#install-with-conda"><img alt="conda" src="https://img.shields.io/badge/conda-coming%20soon-yellow"></a>
   <a href="https://github.com/xiaoweilin0813/Quickmap/actions"><img alt="CI" src="https://img.shields.io/badge/CI-no%20status-lightgrey"></a>
   <a href="https://doi.org/10.1038/nature20595"><img alt="paper" src="https://img.shields.io/badge/paper-10.1038%2Fnature20595-blue"></a>
 </p>
@@ -21,13 +21,15 @@ Quickmap 把参考基因模型的蛋白映射到查询基因组。它不做全�
 
 版本：`preview`
 
-- 仅支持 Linux，暂不支持 Windows。
-- 作者：Weilin Xiao（xiaoweilin21@mails.ucas.ac.cn）
-- 项目：https://github.com/xiaoweilin0813/Quickmap
-- 许可：MIT（见 [LICENSE](LICENSE)）
+- 当前仅支持 Linux，后续版本将支持 Windows。
 - English README: [README.md](README.md)
 
+> [!WARNING]
+> 当前为 preview 预览版本，部分功能可能不稳定，请谨慎使用；我们非常感谢您的反馈。
+
 ## 安装
+
+### 从源码安装
 
 ```bash
 git clone https://github.com/xiaoweilin0813/Quickmap.git
@@ -41,26 +43,27 @@ quickmap ref download teleost
 
 要求：Linux、Python 3.10 或更高版本、支持符号链接的文件系统。用到的外部工具见[外部工具](#外部工具)。
 
-### 使用 conda 安装
+<a id="install-with-conda"></a>
+### 使用 conda/mamba 安装（后续将支持，推荐使用 mamba）
 
-conda 包名和命令名都是 `quickmap`。先加入发布包内的本地频道（或者等软件包发布到 BioConda/conda-forge 后直接使用公共频道），再运行：
+公共 conda 频道尚未发布。配方在 `conda/recipe`，发布包内附带本地预览频道。把包加入已配置的频道后（后续 BioConda/conda-forge，或当前本地频道），可用 mamba 或 conda 安装：
 
 ```bash
-conda config --add channels conda-forge
-conda config --add channels bioconda
-conda config --add channels file:///path/to/quickmap-preview/conda-channel
-conda install quickmap
+mamba config --add channels conda-forge
+mamba config --add channels bioconda
+mamba config --add channels file:///path/to/quickmap-preview/conda-channel
+mamba install quickmap   # 也可以用 conda install quickmap
 ```
 
 也可以从源码构建：
 
 ```bash
-conda install -c conda-forge conda-build
+mamba install -c conda-forge conda-build
 conda build conda/recipe
-conda install --use-local quickmap
+mamba install --use-local quickmap
 ```
 
-conda 安装后默认把参考库和缓存放在 `~/.quickmap/refs` 与 `~/.quickmap/cache`，可用 `QUICKMAP3_REF_DIR`、`QUICKMAP3_CACHE_DIR` 覆盖。当前已提供本地频道包和 BioConda/conda-forge 配方，尚未正式发布到 BioConda。
+conda 安装后默认把参考库和缓存放在 `~/.quickmap/refs` 与 `~/.quickmap/cache`，可用 `QUICKMAP3_REF_DIR`、`QUICKMAP3_CACHE_DIR` 覆盖。
 
 ## 运行
 
