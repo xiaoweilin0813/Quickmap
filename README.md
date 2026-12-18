@@ -1,4 +1,11 @@
 <p align="center">
+  <a href="https://github.com/xiaoweilin0813/Quickmap"><img alt="release" src="https://img.shields.io/badge/release-preview-orange"></a>
+  <a href="#install-with-conda"><img alt="conda" src="https://img.shields.io/badge/conda-preview-brightgreen"></a>
+  <a href="https://github.com/xiaoweilin0813/Quickmap/actions"><img alt="CI" src="https://img.shields.io/badge/CI-no%20status-lightgrey"></a>
+  <a href="https://doi.org/10.1038/nature20595"><img alt="paper" src="https://img.shields.io/badge/paper-10.1038%2Fnature20595-blue"></a>
+</p>
+
+<p align="center">
   <img src="docs/images/quickmap_logo.svg" alt="Quickmap" width="520">
 </p>
 
@@ -34,6 +41,27 @@ quickmap ref download teleost
 
 Requirements: Linux, Python 3.10 or newer, and a filesystem that supports symbolic links. The tools used by Quickmap are listed under [External tools](#external-tools).
 
+### Install with conda
+
+The conda package and command are both named `quickmap`. Add the local channel from the release archive once (or use BioConda/conda-forge after the package is published), then run:
+
+```bash
+conda config --add channels conda-forge
+conda config --add channels bioconda
+conda config --add channels file:///path/to/quickmap-preview/conda-channel
+conda install quickmap
+```
+
+To build the package from this repository:
+
+```bash
+conda install -c conda-forge conda-build
+conda build conda/recipe
+conda install --use-local quickmap
+```
+
+The installed command uses `~/.quickmap/refs` and `~/.quickmap/cache` by default; override them with `QUICKMAP3_REF_DIR` and `QUICKMAP3_CACHE_DIR`. The package is currently ready for local channel builds and BioConda/conda-forge submission; it is not yet published on BioConda.
+
 ## Run
 
 ```bash
@@ -63,6 +91,21 @@ For genome input, Quickmap runs the usual projection and synteny analysis and, w
 ## Figures
 
 Each run writes PDF, SVG and PNG figures to `figures/`, a text report to `quickmap_report.md` and `quickmap_report.log`, tables to `summary/`, and structured results to `result.json`.
+
+### Reproducing the tbx4 figures
+
+Files you need:
+- `HER.genome.fa`: lined seahorse (*Hippocampus erectus*) genome FASTA.
+- Four teleost references, downloaded once with `quickmap ref download teleost` (zebrafish, stickleback, northern pike, medaka).
+
+Full commands:
+
+```bash
+quickmap ref download teleost
+quickmap -g tbx4 HER.genome.fa -o out_her
+```
+
+The run writes the projection and synteny figures to `out_her/figures/` and runs the automatic four-reference comparison in `out_her/four_reference/`; its VISTA figures (`multi_tbx4_vista*`) are copied to `out_her/figures/` as well. Reports: `out_her/quickmap_report.md` and `out_her/four_reference_report.md`.
 
 Seahorse is a classic case of gene loss. The 2016 seahorse genome paper linked loss of *tbx4* to pelvic fin loss (Lin Q, Fan S, Zhang Y, et al. The seahorse genome and the evolution of its specialized morphology. *Nature* 2016;540(7633):395-399. doi:10.1038/nature20595). Here the seahorse *tbx4* locus is used as a test case.
 

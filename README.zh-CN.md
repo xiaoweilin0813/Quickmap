@@ -1,4 +1,11 @@
 <p align="center">
+  <a href="https://github.com/xiaoweilin0813/Quickmap"><img alt="release" src="https://img.shields.io/badge/release-preview-orange"></a>
+  <a href="#install-with-conda"><img alt="conda" src="https://img.shields.io/badge/conda-preview-brightgreen"></a>
+  <a href="https://github.com/xiaoweilin0813/Quickmap/actions"><img alt="CI" src="https://img.shields.io/badge/CI-no%20status-lightgrey"></a>
+  <a href="https://doi.org/10.1038/nature20595"><img alt="paper" src="https://img.shields.io/badge/paper-10.1038%2Fnature20595-blue"></a>
+</p>
+
+<p align="center">
   <img src="docs/images/quickmap_logo.svg" alt="Quickmap" width="520">
 </p>
 
@@ -34,6 +41,27 @@ quickmap ref download teleost
 
 要求：Linux、Python 3.10 或更高版本、支持符号链接的文件系统。用到的外部工具见[外部工具](#外部工具)。
 
+### 使用 conda 安装
+
+conda 包名和命令名都是 `quickmap`。先加入发布包内的本地频道（或者等软件包发布到 BioConda/conda-forge 后直接使用公共频道），再运行：
+
+```bash
+conda config --add channels conda-forge
+conda config --add channels bioconda
+conda config --add channels file:///path/to/quickmap-preview/conda-channel
+conda install quickmap
+```
+
+也可以从源码构建：
+
+```bash
+conda install -c conda-forge conda-build
+conda build conda/recipe
+conda install --use-local quickmap
+```
+
+conda 安装后默认把参考库和缓存放在 `~/.quickmap/refs` 与 `~/.quickmap/cache`，可用 `QUICKMAP3_REF_DIR`、`QUICKMAP3_CACHE_DIR` 覆盖。当前已提供本地频道包和 BioConda/conda-forge 配方，尚未正式发布到 BioConda。
+
 ## 运行
 
 ```bash
@@ -63,6 +91,21 @@ quickmap window.fa -o out_window
 ## 图表
 
 每次运行会在 `figures/` 输出 PDF、SVG 和 PNG 图，在根目录生成 `quickmap_report.md` 与 `quickmap_report.log`，在 `summary/` 输出表格，在 `result.json` 输出结构化结果。
+
+### 复现 tbx4 图
+
+需要准备的文件：
+- `HER.genome.fa`：线纹海马（*Hippocampus erectus*）基因组 FASTA。
+- 四套硬骨鱼参考基因组：首次执行 `quickmap ref download teleost` 下载（斑马鱼、三刺鱼、白斑狗鱼、青鳉）。
+
+完整命令：
+
+```bash
+quickmap ref download teleost
+quickmap -g tbx4 HER.genome.fa -o out_her
+```
+
+命令会把投影图和共线性图写入 `out_her/figures/`，并在 `out_her/four_reference/` 中自动运行四参考比较；四参考 VISTA 图（`multi_tbx4_vista*`）也会复制到 `out_her/figures/`。报告为 `out_her/quickmap_report.md` 与 `out_her/four_reference_report.md`。
 
 海马是基因丢失的典型案例。2016 年海马基因组论文将 *tbx4* 的丢失与腹鳍缺失联系起来（Lin Q, Fan S, Zhang Y, 等. The seahorse genome and the evolution of its specialized morphology. *Nature* 2016;540(7633):395-399. doi:10.1038/nature20595）。这里以海马 *tbx4* 基因座作为测试案例。
 

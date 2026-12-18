@@ -1,0 +1,55 @@
+{% set name = "quickmap" %}
+{% set version = "preview" %}
+
+package:
+  name: {{ name }}
+  version: {{ version }}
+
+source:
+  # Local build from this repository:
+  path: ../..
+  # For a BioConda/conda-forge submission, replace the path above with a
+  # tagged release archive and its sha256, for example:
+  # url: https://github.com/xiaoweilin0813/Quickmap/archive/refs/tags/<tag>.tar.gz
+  # sha256: <sha256 of the release archive>
+
+build:
+  number: 0
+  # qmfast is a bundled Linux x86_64 executable, so this package is linux-64 only.
+  skip: true  # [not linux]
+  script: build.sh
+
+requirements:
+  host:
+    - python >=3.10
+  run:
+    - python >=3.10
+    - numpy >=1.24
+    - matplotlib >=3.6
+    - miniprot >=0.13
+    - minimap2 >=2.26
+    - lastz >=1.04
+    - sdust
+    - curl
+
+test:
+  commands:
+    - quickmap --version
+    - quickmap --help | head -n 5
+
+about:
+  home: https://github.com/xiaoweilin0813/Quickmap
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: Locus-window protein projection, microsynteny and comparative VISTA for one gene
+  description: |
+    Quickmap projects proteins from a reference gene model onto a query genome
+    without whole-genome all-vs-all alignment. It works on the target gene locus
+    window and draws projection, microsynteny and comparative VISTA figures.
+  doc_url: https://github.com/xiaoweilin0813/Quickmap
+  dev_url: https://github.com/xiaoweilin0813/Quickmap
+
+extra:
+  recipe-maintainers:
+    - xiaoweilin0813
