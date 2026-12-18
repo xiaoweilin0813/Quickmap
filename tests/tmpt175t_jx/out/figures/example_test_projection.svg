@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="510.23622pt" height="236.52pt" viewBox="0 0 510.23622 236.52" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>test gene projection</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>test gene projection</dc:title>
+    <dc:date>2026-12-18T17:21:08.504322</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Quickmap v3.6.3-preview</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 236.52 
+L 510.23622 236.52 
+L 510.23622 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="patch_2">
+   <path d="M 34.185827 204.84 
+L 487.275591 204.84 
+L 487.275591 190.08 
+L 34.185827 190.08 
+z
+" style="fill: #f5f7f9"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 118.782992 103.68 
+L 455.232756 103.68 
+" clip-path="url(#pf50c1f76a7)" style="fill: none; stroke: #52677b; stroke-width: 0.65"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 118.782992 107.501538 
+L 455.232756 107.501538 
+L 455.232756 99.858462 
+L 118.782992 99.858462 
+z
+" clip-path="url(#pf50c1f76a7)" style="fill: #294c70; stroke: #203f5d; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_4">
+    <path d="M 86.740157 133.92 
+L 487.275591 133.92 
+L 487.275591 116.64 
+L 86.740157 116.64 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_2">
+      <defs>
+       <path id="m13fa84a96d" d="M 0 0 
+L 0 2.4 
+" style="stroke: #65717e; stroke-width: 0.45"/>
+      </defs>
+      <g>
+       <use xlink:href="#m13fa84a96d" x="86.740157" y="133.92" style="fill: #65717e; stroke: #65717e; stroke-width: 0.45"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #65717e" x="86.740157" y="142.5825" transform="rotate(-0 86.740157 142.5825)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m13fa84a96d" x="166.847244" y="133.92" style="fill: #65717e; stroke: #65717e; stroke-width: 0.45"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #65717e" x="166.847244" y="142.5825" transform="rotate(-0 166.847244 142.5825)">0.05</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m13fa84a96d" x="246.954331" y="133.92" style="fill: #65717e; stroke: #65717e; stroke-width: 0.45"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #65717e" x="246.954331" y="142.5825" transform="rotate(-0 246.954331 142.5825)">0.1</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m13fa84a96d" x="327.061417" y="133.92" style="fill: #65717e; stroke: #65717e; stroke-width: 0.45"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #65717e" x="327.061417" y="142.5825" transform="rotate(-0 327.061417 142.5825)">0.15</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m13fa84a96d" x="407.168504" y="133.92" style="fill: #65717e; stroke: #65717e; stroke-width: 0.45"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #65717e" x="407.168504" y="142.5825" transform="rotate(-0 407.168504 142.5825)">0.2</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m13fa84a96d" x="487.275591" y="133.92" style="fill: #65717e; stroke: #65717e; stroke-width: 0.45"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #65717e" x="487.275591" y="142.5825" transform="rotate(-0 487.275591 142.5825)">0.25</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 6.6px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #65717e" x="287.007874" y="150.734969" transform="rotate(-0 287.007874 150.734969)">Reference position (kb)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="patch_5">
+    <path d="M 86.740157 133.92 
+L 487.275591 133.92 
+" style="fill: none; stroke: #cdd4db; stroke-width: 0.55; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 449.224724 122.1696 
+L 481.267559 122.1696 
+" style="fill: none; stroke: #20262d; stroke-width: 0.75"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 449.224724 123.552 
+L 449.224724 120.7872 
+" style="fill: none; stroke: #20262d; stroke-width: 0.55; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 481.267559 123.552 
+L 481.267559 120.7872 
+" style="fill: none; stroke: #20262d; stroke-width: 0.55; stroke-linecap: square"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #20262d" x="465.246142" y="118.779347" transform="rotate(-0 465.246142 118.779347)">20 bp</text>
+   </g>
+  </g>
+  <g id="line2d_11">
+   <path d="M 17.858268 51.48 
+L 487.275591 51.48 
+" style="fill: none; stroke: #cdd4db; stroke-width: 0.6; stroke-linecap: square"/>
+  </g>
+  <g id="text_9">
+   <text style="font-style: italic; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20262d" x="17.858268" y="25.948828" transform="rotate(-0 17.858268 25.948828)">test</text>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #87929f" x="487.275591" y="23.3675" transform="rotate(-0 487.275591 23.3675)">Projection: Not determined (N)</text>
+  </g>
+  <g id="text_11">
+   <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4d5966" x="17.858268" y="42.413594" transform="rotate(-0 17.858268 42.413594)">example  ·  reference Danio rerio</text>
+  </g>
+  <g id="text_12">
+   <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20262d" x="17.858268" y="69.657891" transform="rotate(-0 17.858268 69.657891)">a</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20262d" x="38.267717" y="69.398438" transform="rotate(-0 38.267717 69.398438)">Reference gene structure</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #65717e" x="86.740157" y="83.631703" transform="rotate(-0 86.740157 83.631703)">Danio rerio  ·  chr1:1,040–1,250 (+ strand)</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #20262d" x="79.086614" y="105.611563" transform="rotate(-0 79.086614 105.611563)">synthetic</text>
+  </g>
+  <g id="text_16">
+   <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20262d" x="17.858268" y="165.778242" transform="rotate(-0 17.858268 165.778242)">b</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #20262d" x="38.267717" y="165.518438" transform="rotate(-0 38.267717 165.518438)">Orthology assessment</text>
+  </g>
+  <g id="text_18">
+   <text style="font-weight: 700; font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4d5966" x="38.267717" y="182.778984" transform="rotate(-0 38.267717 182.778984)">Evidence</text>
+  </g>
+  <g id="text_19">
+   <text style="font-weight: 700; font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4d5966" x="170.929134" y="182.778984" transform="rotate(-0 170.929134 182.778984)">Observation</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4d5966" x="38.267717" y="198.906562" transform="rotate(-0 38.267717 198.906562)">Orthologous projection</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #87929f" x="170.929134" y="199.172891" transform="rotate(-0 170.929134 199.172891)">Not detected (0 / 1 isoform)</text>
+  </g>
+  <g id="legend_1">
+   <g id="patch_6">
+    <path d="M 17.858268 215.463 
+L 26.818268 215.463 
+L 26.818268 210.983 
+L 17.858268 210.983 
+z
+" style="fill: #294c70; stroke: #203f5d; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 6.4px; font-family: 'DejaVu Sans'; text-anchor: start" x="30.018268" y="215.463" transform="rotate(-0 30.018268 215.463)">CDS exon</text>
+   </g>
+   <g id="line2d_12">
+    <path d="M 68.261268 213.223 
+L 72.741268 213.223 
+L 77.221268 213.223 
+" style="fill: none; stroke: #52677b; stroke-width: 0.65; stroke-linecap: square"/>
+    <defs>
+     <path id="m8f62bcfba8" d="M 1.75 0 
+L -1.75 -1.75 
+L -1.75 1.75 
+z
+" style="stroke: #52677b; stroke-width: 0.55; stroke-linejoin: miter"/>
+    </defs>
+    <g>
+     <use xlink:href="#m8f62bcfba8" x="72.741268" y="213.223" style="fill: #ffffff; stroke: #52677b; stroke-width: 0.55; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 6.4px; font-family: 'DejaVu Sans'; text-anchor: start" x="80.421268" y="215.463" transform="rotate(-0 80.421268 215.463)">Intron (strand)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf50c1f76a7">
+   <rect x="86.740157" y="92.88" width="400.535433" height="21.6"/>
+  </clipPath>
+ </defs>
+</svg>
