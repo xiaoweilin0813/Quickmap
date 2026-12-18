@@ -68,15 +68,21 @@ quickmap window.fa -o out_window
 
 测试案例：海马基因组 tbx4 位点与四套硬骨鱼参考的 VISTA 比较（目标区间），按距离自动选择三刺鱼为参考：
 
-![tbx4 four-reference VISTA](docs/images/tbx4_vista.svg)
+<p align="center">
+  <img src="docs/images/tbx4_vista.svg" alt="tbx4 four-reference VISTA" width="100%">
+</p>
 
 tbx4 基因组坐标微共线性图，只显示目标基因及其左右相邻各一个基因：
 
-![tbx4 genomic synteny](docs/images/tbx4_synteny_genomic.svg)
+<p align="center">
+  <img src="docs/images/tbx4_synteny_genomic.svg" alt="tbx4 genomic synteny" width="100%">
+</p>
 
 基因顺序示意图：
 
-![tbx4 schematic synteny](docs/images/tbx4_synteny.svg)
+<p align="center">
+  <img src="docs/images/tbx4_synteny.svg" alt="tbx4 schematic synteny" width="100%">
+</p>
 
 ## 外部工具
 

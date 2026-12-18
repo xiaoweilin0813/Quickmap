@@ -68,15 +68,21 @@ Seahorse is a classic case of gene loss. The 2016 seahorse genome paper linked l
 
 Test case: tbx4 in the seahorse genome with the four teleost references, target region. Stickleback was selected as the reference by distance.
 
-![tbx4 four-reference VISTA](docs/images/tbx4_vista.svg)
+<p align="center">
+  <img src="docs/images/tbx4_vista.svg" alt="tbx4 four-reference VISTA" width="100%">
+</p>
 
 tbx4 local synteny on genomic coordinates. Only the target gene and its immediate left and right neighbors are shown.
 
-![tbx4 genomic synteny](docs/images/tbx4_synteny_genomic.svg)
+<p align="center">
+  <img src="docs/images/tbx4_synteny_genomic.svg" alt="tbx4 genomic synteny" width="100%">
+</p>
 
 Schematic gene order:
 
-![tbx4 schematic synteny](docs/images/tbx4_synteny.svg)
+<p align="center">
+  <img src="docs/images/tbx4_synteny.svg" alt="tbx4 schematic synteny" width="100%">
+</p>
 
 ## External tools
 
