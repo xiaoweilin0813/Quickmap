@@ -53,7 +53,7 @@ def write_quickmap_outputs(out_root, results):
 
     # report header
     report_chunks.append('=' * 80)
-    report_chunks.append('Quickmap v3.1 (TOGA2 directed projection) - FGENESH-style prediction report')
+    report_chunks.append('Quickmap preview (TOGA/TOGA2-style directed projection) - FGENESH-style prediction report')
     report_chunks.append('Time : %s' % ts)
     report_chunks.append('Reference species : %s' % ', '.join(sorted(set(r[1].get('ref_name', '') for r in results))))
     report_chunks.append('Query genome(s)   : %s' % ', '.join(q for q, _ in results))

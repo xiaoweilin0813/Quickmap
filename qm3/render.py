@@ -53,7 +53,7 @@ def _check_exports(target, files, stems, combined=False):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog='quickmap3 render', description=__doc__)
+    ap = argparse.ArgumentParser(prog='quickmap render', description=__doc__)
     ap.add_argument('results', nargs='+', help='result.json files or selected v3.5 queries/<label> directories; multiple inputs share VISTA')
     ap.add_argument('-o', '--out', required=True, help='new output directory')
     ap.add_argument('--vista-style', choices=['publication', 'classic', 'report', 'journal', 'journal-full'], default='publication')

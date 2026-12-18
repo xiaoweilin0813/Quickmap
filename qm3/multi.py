@@ -106,7 +106,7 @@ def run_multi_query(args):
     from . import figure_vista
     prepare_scratch_env()
     t0 = time.time()
-    outdir = os.path.abspath(getattr(args, 'out', None) or 'quickmap3_multi_output')
+    outdir = os.path.abspath(getattr(args, 'out', None) or 'quickmap_multi_output')
     os.makedirs(outdir, exist_ok=True)
     workdir = os.path.join(outdir, 'work')
     os.makedirs(workdir, exist_ok=True)

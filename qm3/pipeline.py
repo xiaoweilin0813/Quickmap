@@ -183,7 +183,7 @@ def discover_inputs(directory, explicit=None):
         if not os.path.isfile(p) or p in dna_cands or p in prot_cands:
             continue
         base = f.split('.')[0].lower()
-        if base in ('quickmap3_output', 'quickmap_output', 'refs', 'work', 'logs'):
+        if base in ('quickmap3_output', 'quickmap_output', 'quickmap_multi_output', 'refs', 'work', 'logs'):
             continue
         typ = classify_fasta(p)
         if typ == 'dna':
@@ -310,7 +310,7 @@ def select_reference(tools, lib, mode, dna_plain, outdir, logdir, threads=0, pre
     refs_root = lib.root
     installed = [n for n in sorted(os.listdir(refs_root)) if os.path.isdir(os.path.join(refs_root, n)) and lib.installed(n)] if os.path.isdir(refs_root) else []
     if not installed:
-        raise RuntimeError('No reference genomes installed in %s yet. Run: quickmap3 ref download all  (mandatory reference library)' % refs_root)
+        raise RuntimeError('No reference genomes installed in %s yet. Run: quickmap ref download teleost  (or: quickmap ref download all)' % refs_root)
     tmp = os.path.join(scratch_dir(), 'screen_tmp')
     os.makedirs(tmp, exist_ok=True)
     os.makedirs(logdir, exist_ok=True)
@@ -558,9 +558,9 @@ def run_pipeline(args):
     if getattr(args, 'out', None):
         outdir = os.path.abspath(args.out)
     elif explicit_input and os.path.isdir(explicit_input):
-        outdir = os.path.abspath(os.path.join(explicit_input, 'quickmap3_output'))
+        outdir = os.path.abspath(os.path.join(explicit_input, 'quickmap_output'))
     else:
-        outdir = os.path.abspath('quickmap3_output')
+        outdir = os.path.abspath('quickmap_output')
     os.makedirs(outdir, exist_ok=True)
     workdir = os.path.join(outdir, 'work')
     logdir = os.path.join(outdir, 'logs')

@@ -84,6 +84,12 @@ DEPENDENCIES = [
     ('Quickmap / qmfast', 'Analysis workflow, Rust projection engine, scoring and figures',
      'MIT', PROJECT_URL,
      'Xiao W. Quickmap: rapid protein-to-genome window projection and comparative synteny/VISTA analysis. ' + PROJECT_URL),
+    ('TOGA / TOGA2 (classification framework)', 'Gene orthology and loss-status classification scheme followed by qmfast; TOGA2 itself is not executed',
+     'MIT (TOGA/TOGA2 software; not bundled)', 'https://github.com/hillerlab/TOGA2',
+     'Kirilenko BM et al. Integrating gene annotation with orthology inference at scale. Science. 2023;380(6643):eabn3107. '
+     'doi:10.1126/science.abn3107; Malovichko Y et al. Accurate, comprehensive gene annotation and ortholog identification '
+     'across thousands of vertebrate genomes with TOGA2. bioRxiv 2026. doi:10.64898/2026.06.30.735536. '
+     'Repositories: https://github.com/hillerlab/TOGA and https://github.com/hillerlab/TOGA2'),
     ('miniprot', 'Protein-to-genome alignment (invoked by qmfast)',
      'MIT', 'https://github.com/lh3/miniprot',
      'Li H. Protein-to-genome alignment with miniprot. Bioinformatics. 2023;39(1):btad014.'),
@@ -282,7 +288,7 @@ def panel_payload(args, outdir, rank, panel_genes, figs, elapsed):
         'flanking_padding_bp': getattr(args, 'flanking_padding', 5000),
     }
     return {
-        'flow': 'four-reference comparative VISTA panel (--clade ' + str(getattr(args, 'clade', '')) + ')',
+        'flow': 'four-reference comparative VISTA (' + str(getattr(args, 'clade', '') or 'teleost') + ')',
         'mode': 'genome',
         'inputs': [{'label': q, 'path': rank.get('query_sources', {}).get(q, '')}
                    for q in rank.get('queries', [])],
@@ -353,8 +359,9 @@ def methods_markdown(ctx):
                  'reference species. For genome-scale inputs and comparative panels, canonical 21-mer sketches '
                  'with fixed-rate 1/2048 sampling were compared using the Mash distance estimator '
                  'd = -ln(2c/(a+b))/21, where a, b and c are the numbers of query, reference and shared hashes, '
-                 'respectively. In the four-reference teleost panel (--clade teleost: zebrafish, stickleback, '
-                 'northern pike and medaka), each query genome was sketched against all four references in '
+                 'respectively. In the four-reference teleost comparison (zebrafish, stickleback, northern '
+                 'pike and medaka; run automatically for genome input when the four references are installed, '
+                 'with --clade teleost kept as an optional explicit switch), each query genome was sketched against all four references in '
                  'parallel; the reference with the smallest equal-weight mean distance across queries was used '
                  'for annotation, with ties resolved deterministically by species key. If --ref was provided, '
                  'that species was used. Distances are approximate genome-wide similarity rankings and are not '
@@ -366,13 +373,16 @@ def methods_markdown(ctx):
                  'reference annotation or input protein FASTA; for window mode, genes were auto-detected from '
                  'the selected reference proteome when -g was omitted. Alignments were evaluated for query '
                  'coverage, identity, orthology class, paralog status, frameshifts, premature stops, splice '
-                 'changes and exon presence according to the original Quickmap classification rules; no '
+                 'changes and exon presence following the TOGA/TOGA2 orthology and gene-loss classification '
+                 'framework. The Rust engine implements projection and classification directly and does not '
+                 'invoke the TOGA2 Nextflow pipeline. When loss calls are used, cite Kirilenko et al. 2023 '
+                 'Science and Malovichko et al. 2026 bioRxiv (https://github.com/hillerlab/TOGA2). No '
                  'biological decision thresholds were altered in ' + RELEASE_NAME + '. Full allele-level '
                  'variants, exon statuses and per-transcript trajectories are written to result.json, '
                  'summary/mutations.tsv, summary/exon_status.tsv and quickmap_output/report.txt.')
     lines.append('')
     lines.append('### Secondary locus validation')
-    lines.append('For genes selected by --validate-loss (default: auto), flanking genes were projected and '
+    lines.append('For genes selected by --validate-loss (default: all), flanking genes were projected and '
                  'orientation-normalized core collinearity, strand consistency, anchor orthology, local '
                  'bracketing, assembly gaps and target CDS conservation were evaluated. Local nucleotide '
                  'alignments used minimap2 and region extraction was followed by conservation profiling. '
@@ -406,7 +416,7 @@ def methods_markdown(ctx):
                  'does not alter numeric results.')
     lines.append('')
     lines.append('### Software, availability and reproducibility')
-    lines.append('Analyses were run with ' + RELEASE_NAME + ' v' + VERSION + ' (Quickmap, ' + PROJECT_URL + '; '
+    lines.append('Analyses were run with ' + RELEASE_NAME + ' (' + VERSION + '; ' + PROJECT_URL + '; '
                  'author ' + AUTHOR + ', ' + CONTACT_EMAIL + '). The qmfast engine is implemented in Rust and '
                  'orchestrates miniprot; secondary validation uses minimap2; comparative conservation uses '
                  'LASTZ and sdust; figures use Matplotlib and NumPy. Executable command line, parameters, '
@@ -421,7 +431,7 @@ def _render_markdown(payload, tools=None, versions=None):
     ts = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     versions = versions or software_versions(tools)
     lines = []
-    lines.append('# Quickmap analysis report (' + RELEASE_NAME + ' v' + VERSION + ')')
+    lines.append('# Quickmap analysis report (' + RELEASE_NAME + ' ' + VERSION + ')')
     lines.append('')
     lines.append('Generated: ' + ts)
     lines.append('')

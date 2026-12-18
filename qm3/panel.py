@@ -267,7 +267,7 @@ def compare(args,lib,keys):
     if not sdust or not tools.lastz or not tools.miniprot or not Path(tools.qmfast).is_file():
         raise RuntimeError('The genome panel requires qmfast, miniprot, LASTZ and sdust')
     t0=time.time()
-    out=Path(args.out or 'quickmap3_panel').resolve()
+    out=Path(args.out or 'quickmap_panel').resolve()
     fresh(out)
     work=out/'work'
     work.mkdir()
