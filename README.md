@@ -64,7 +64,9 @@ For genome input, Quickmap runs the usual projection and synteny analysis and, w
 
 Each run writes PDF, SVG and PNG figures to `figures/`, a text report to `quickmap_report.md` and `quickmap_report.log`, tables to `summary/`, and structured results to `result.json`.
 
-tbx4 in the seahorse genome with the four teleost references, target region. Stickleback was selected as the reference by distance.
+Seahorse is a classic case of gene loss. The 2016 seahorse genome paper linked loss of *tbx4* to pelvic fin loss (Lin Q, Fan S, Zhang Y, et al. The seahorse genome and the evolution of its specialized morphology. *Nature* 2016;540(7633):395-399. doi:10.1038/nature20595). Here the seahorse *tbx4* locus is used as a test case.
+
+Test case: tbx4 in the seahorse genome with the four teleost references, target region. Stickleback was selected as the reference by distance.
 
 ![tbx4 four-reference VISTA](docs/images/tbx4_vista.svg)
 
