@@ -29,7 +29,7 @@ def require_panel(lib, clade):
     keys = members(clade)
     missing = [k for k in keys if not ready(lib, k)]
     if missing:
-        raise RuntimeError('Missing or invalid references: %s. Run quickmap3 ref download --clade %s --ref-dir %s'
+        raise RuntimeError('Missing or invalid references: %s. Run quickmap ref download %s --ref-dir %s'
                            % (', '.join(missing), clade, lib.root))
     return keys
 

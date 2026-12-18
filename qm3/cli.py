@@ -3,7 +3,9 @@
 """Quickmap command line interface (minimal-argument, auto-detection)."""
 import argparse
 import os
+import shutil
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -13,71 +15,56 @@ if ROOT not in sys.path:
 from qm3.version import VERSION, RELEASE_NAME, PROJECT_URL, CONTACT_EMAIL, AUTHOR
 from qm3.clades import PRESETS
 
-RUN_HELP = f"""Quickmap v{VERSION} ({RELEASE_NAME}) - 动物基因组定向投影、方向归一化共线性与论文风格多物种 VISTA
+RUN_HELP = f"""Quickmap {VERSION} ({RELEASE_NAME}) - 快速蛋白到基因组投影、共线性与多物种 VISTA
 Author: {AUTHOR} <{CONTACT_EMAIL}> | Project: {PROJECT_URL}
 
-用法（最少无需任何参数，自动识别当前目录文件并运行）:
+用法:
   quickmap [INPUT] [选项]
-  quickmap render INPUT [INPUT ...] -o NEW_DIR  # 输入为 result.json 或 queries/<label> 目录
+  quickmap render INPUT [INPUT ...] -o NEW_DIR
 
-输入自动识别（--ref 可省略，自动按进化距离选择参考物种）:
-  INPUT             可省略：自动在当前目录寻找 DNA 窗口(短序列) 或基因组 FASTA，
-                    并自动检测同目录的蛋白氨基酸 FASTA。也可显式指定文件或目录。
-  文件夹输入        文件夹内包含一个或多个基因组 FASTA 时，作为多 query 合并分析
-                    （--clade 下并行计算各 query 到四套参考的进化距离并自动选参）。
-  窗口/基因组判定   总长<10 Mb且最长 contig<10 Mb -> 窗口模式；否则 -> 基因组模式。
-  -g 何时需要       仅基因组模式必须提供 -g（或同目录蛋白 FASTA）；窗口模式自动识别基因。
+输入（--ref 可省略，自动按距离选择参考）:
+  INPUT             当前目录或指定 DNA FASTA / 基因组文件夹；自动判断窗口或基因组模式。
+  窗口模式          短 DNA 序列；无需 -g，自动识别窗口中的基因。
+  基因组模式        必须 -g GENE（或同目录蛋白 FASTA）；默认同时输出单参考投影/共线性图与
+                    四参考比较 VISTA（已安装 teleost 四参考时自动执行，按 Mash 距离选参考，
+                    不需要 --clade）。
+  多 query 文件夹   文件夹内多个基因组 FASTA 自动并行距离推断与多 query 比较。
 
-选项:
-  -g, --gene VALUE    目标基因名，逗号分隔(如 -g fgf1,tbx4,emx2)，或一列基因名的文件。
-                      基因组模式必须指定；窗口模式省略时自动识别窗口中的基因。
-  --clade teleost     四参考共轴 VISTA（斑马鱼、三刺鱼、白斑狗鱼、青鳉）：输入单个基因组、
-                      基因组文件夹或 --query-list；需 -g；按平均 Mash 距离选最近参考；
-                      一次输出 journal 主图、全长图与目标区间放大图。
-  --ref SPECIES       参考模式物种（可省略；省略时按进化距离/蛋白兼容性自动选择）。
-                      --clade 中指定时强制以该面板物种为参考。
-  -o, --out DIR       输出目录(默认: ./quickmap3_output 或 INPUT目录/quickmap3_output)
-  --validate-loss MODE 二次确认模式: all(默认，输出全部可用共线性/VISTA 图表)/ auto(仅丢失/
-                      缺失/不确定基因)/ off
-  --synteny-layout MODE 微共线性 ribbon 图布局: both(默认，同时输出 schematic 与 genomic)/
-                      schematic / genomic
-  --vista-style MODE  VISTA 风格: publication(默认论文图)/ report(分析报告 Overview+Zoom)/ classic /
-                      journal(共轴论文图) / journal-full(0–100%)
-  --jobs N            图形导出并行进程数 (0=auto 最多4, 1=顺序)
-  --threads N         分析线程数 (默认 auto 最多8; 影响 qmfast/miniprot/比对与并行任务)
-  --query-list FILE   多物种比较 VISTA manifest (TSV: label<TAB>genome)，也可直接给基因组文件夹
-  -h, --help          显示本帮助
-  --version           显示版本
+常用选项:
+  -g, --gene VALUE    目标基因名，逗号分隔（如 -g tbx4,fgf1）或基因列表文件。
+  --ref SPECIES       指定参考物种；省略时自动选择。
+  --clade teleost     可选，兼容旧命令；通常无需指定，自动检测四参考比较。
+  -o, --out DIR       输出目录（默认 ./quickmap_output 或 INPUT目录/quickmap_output）。
+  --threads N         分析线程数（默认 min(8, CPU)）。
+  --jobs N            图形导出并行进程数（0=auto 最多4）。
+  --synteny-layout    微共线性布局：both（默认）/ schematic / genomic。
+  --vista-style       VISTA 风格：publication（默认）/ report / classic / journal / journal-full。
+  --validate-loss     二级验证：all（默认）/ auto / off。
+  --query-list FILE   多物种 manifest（TSV: label<TAB>genome）或基因组文件夹。
+  -h, --help          显示本帮助。
+  --version           显示版本。
 
-输出（一次运行输出全部可用图表与报告）:
-  figures/            基因投影图、VISTA 保守性图、微共线性图（PDF/SVG/PNG）
-  report/             分析结果与方法学报告 quickmap_report.md / .log
+输出:
+  figures/            投影图、VISTA 图、微共线性图（PDF/SVG/PNG）
+  quickmap_report.md / .log   详细结果、Methods、依赖版本与引用
   summary/            TSV 汇总表；result.json 完整结构化结果
   quickmap_output/    GFF3、CDS、蛋白、质量报告与文本报告
 
-参考库管理(支持自定义参考基因组与注释):
-  quickmap ref list                         查看模式动物库与安装状态
-  quickmap ref download --clade teleost     安装斑马鱼、三刺鱼、白斑狗鱼、青鳉四套参考
-  quickmap ref download all                 从 NCBI 下载并构建全部模式动物参考库
-  quickmap ref download zebrafish           下载指定物种
-  quickmap ref add NAME --genome FA --gff GFF3   校验并安装自定义参考(符合规范)
-  quickmap ref validate --genome FA --gff GFF3   仅校验自定义参考文件
-  quickmap ref install zebrafish --genome-fna FA --gff GFF3  用本地文件安装内置物种
+参考库:
+  quickmap ref list
+  quickmap ref download teleost         下载斑马鱼、三刺鱼、白斑狗鱼、青鳉四套参考
+  quickmap ref download all             下载全部模式动物参考
+  quickmap ref download zebrafish       下载指定物种
+  quickmap ref add NAME --genome FA --gff GFF3
+  quickmap ref validate --genome FA --gff GFF3
+  quickmap ref install zebrafish --genome-fna FA --gff GFF3
 
 示例:
-  quickmap                                    # 当前目录只有 window.fa -> 自动找参考/找基因/投影
-  quickmap -g tbx4,emx2                       # 当前目录有 genome.fa -> 自动选参考并投影
-  quickmap -g tbx4 HER.genome.fa -o out_her   # 海马基因组，预期 tbx4 丢失(L)
-  quickmap -g tbx4 genomes_dir/ -o out_panel  # 多个 query 基因组：并行距离推断
-  quickmap --clade teleost -g tbx4 genomes_dir/ -o out_panel
+  quickmap window.fa -o out_window              # 窗口模式，自动找参考/找基因
+  quickmap -g tbx4 HER.genome.fa -o out_her     # 基因组模式：投影/共线性 + 自动四参考 VISTA
+  quickmap -g tbx4 genomes_dir/ -o out_multi    # 多个基因组文件夹
   quickmap --ref zebrafish window.fa
-  quickmap prepare-genome genome.fa           # 预构建/复用共享 miniprot 基因组索引加速冷启动
-
-环境变量:
-  QUICKMAP_THREADS=N        覆盖默认线程数
-  QUICKMAP_SCRATCH_DIR=DIR  指定临时目录（默认优先 /dev/shm，其次系统临时目录）
-  QUICKMAP_DISABLE_SHM=1    禁用 /dev/shm
-  QUICKMAP_PARALLEL_EXPORT=0 关闭图形三格式并行导出
+  quickmap ref download teleost
 """
 
 
@@ -117,7 +104,7 @@ def _run_parser():
 
 def handle_ref(argv):
     from qm3.catalog import RefLibrary, load_catalog
-    rp = argparse.ArgumentParser(prog='quickmap3 ref', description='Manage animal reference genome/annotation library')
+    rp = argparse.ArgumentParser(prog='quickmap ref', description='Manage animal reference genome/annotation library')
     sub = rp.add_subparsers(dest='action')
     for act in ('list', 'status'):
         sub.add_parser(act, help='List catalog and installed status')
@@ -167,21 +154,25 @@ def handle_ref(argv):
     if args.action == 'download':
         lib = RefLibrary(args.ref_dir)
         tokens = args.species
-        if args.clade:
+        clade = args.clade
+        if not clade and len(tokens) == 1 and tokens[0].lower() in PRESETS:
+            clade = tokens[0].lower()
+            tokens = []
+        if clade:
             from qm3.clades import members, ready, require_panel
             if tokens or args.force:
                 rp.error('--clade downloads missing references only. Use a separate --ref-dir to replace a panel.')
-            for key in members(args.clade):
+            for key in members(clade):
                 if ready(lib,key):
                     continue
                 if lib.installed(key) or os.path.islink(lib.sdir(key)):
                     rp.error('Conflicting existing reference: '+key+'; select an empty --ref-dir')
                 lib.download(key)
-            require_panel(lib,args.clade)
-            print('Complete four-reference preset:',args.clade)
+            require_panel(lib,clade)
+            print('Complete four-reference preset:',clade)
             return 0
         if not tokens:
-            rp.error('specify species or --clade teleost')
+            rp.error('specify species, teleost, or all')
         if any(t.lower() == 'all' for t in tokens):
             tokens = [r['species'] for r in load_catalog() if not lib.installed(r['species'])]
             if not tokens:
@@ -215,6 +206,95 @@ def handle_ref(argv):
     return 1
 
 
+def _default_outdir(args):
+    if getattr(args, 'out', None):
+        return os.path.abspath(args.out)
+    if getattr(args, 'query_list', None):
+        return os.path.abspath('quickmap_multi_output')
+    inp = getattr(args, 'input', None)
+    if inp and os.path.isdir(inp):
+        return os.path.abspath(os.path.join(inp, 'quickmap_output'))
+    return os.path.abspath('quickmap_output')
+
+
+def _next_empty_subdir(parent, name):
+    cand = os.path.join(parent, name)
+    if not os.path.exists(cand) or (os.path.isdir(cand) and not os.listdir(cand)):
+        return cand
+    i = 2
+    while True:
+        cand = os.path.join(parent, '%s_%d' % (name, i))
+        if not os.path.exists(cand) or (os.path.isdir(cand) and not os.listdir(cand)):
+            return cand
+        i += 1
+
+
+def _auto_four_reference_keys(args, lib):
+    if getattr(args, 'clade', None) is not None:
+        return None
+    if not getattr(args, 'gene', None) or getattr(args, 'no_figure', False):
+        return None
+    try:
+        from . import clades, multi, pipeline
+        keys = clades.require_panel(lib, 'teleost')
+        if getattr(args, 'ref', None):
+            row = lib.resolve(args.ref)
+            if row.get('species') not in keys:
+                return None
+        cache_dir = getattr(getattr(lib, 'tools', None), 'cache_dir', None)
+        genomes = []
+        ql = getattr(args, 'query_list', None)
+        inp = getattr(args, 'input', None)
+        if ql:
+            rows = multi.read_query_manifest(ql)
+            genomes = [r['genome'] for r in rows]
+        elif inp:
+            ip = os.path.abspath(inp)
+            if os.path.isdir(ip):
+                rows = pipeline.legacy_multi_query_rows(ip, cache_dir=cache_dir)
+                if rows:
+                    genomes = [r['genome'] for r in rows]
+                else:
+                    dna, _protein = pipeline.discover_inputs(ip, None)
+                    genomes = [dna]
+            elif os.path.isfile(ip):
+                genomes = [ip]
+        else:
+            dna, _protein = pipeline.discover_inputs(os.getcwd(), None)
+            genomes = [dna]
+        if not genomes:
+            return None
+        for g in genomes:
+            st = pipeline.fasta_stats(g, cache_dir=cache_dir)
+            if pipeline.detect_mode(st) != 'genome':
+                return None
+        return keys
+    except Exception:
+        return None
+
+
+def discover_cwd_input():
+    from . import pipeline
+    return pipeline.discover_inputs(os.getcwd(), None)
+
+
+def _merge_panel_outputs(outdir, panel_out):
+    root_figs = os.path.join(outdir, 'figures')
+    os.makedirs(root_figs, exist_ok=True)
+    panel_figs = os.path.join(panel_out, 'figures')
+    if os.path.isdir(panel_figs):
+        for name in sorted(os.listdir(panel_figs)):
+            src = os.path.join(panel_figs, name)
+            if os.path.isfile(src):
+                dst = os.path.join(root_figs, name)
+                if not os.path.exists(dst):
+                    shutil.copy2(src, dst)
+    for ext in ('md', 'log'):
+        src = os.path.join(panel_out, 'quickmap_report.' + ext)
+        if os.path.isfile(src):
+            shutil.copy2(src, os.path.join(outdir, 'four_reference_report.' + ext))
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == 'render':
@@ -225,7 +305,7 @@ def main(argv=None):
     if argv and argv[0] == 'prepare-genome':
         from qm3.pipeline import prepare_genome_index
         if len(argv) < 2:
-            print('Usage: quickmap3 prepare-genome <genome.fa> [--threads N]')
+            print('Usage: quickmap prepare-genome <genome.fa> [--threads N]')
             return 2
         threads = 0
         if '--threads' in argv:
@@ -238,7 +318,7 @@ def main(argv=None):
         print(idx)
         return 0
     if len(argv) == 1 and argv[0] in ('--version', '-V'):
-        print('Quickmap v' + VERSION)
+        print('Quickmap ' + VERSION)
         return 0
     ap = _run_parser()
     args = ap.parse_args(argv)
@@ -246,11 +326,12 @@ def main(argv=None):
         print(RUN_HELP)
         return 0
     if args.version:
-        print('Quickmap v' + VERSION)
+        print('Quickmap ' + VERSION)
         return 0
     if getattr(args, 'threads', 0) == 0:
         from qm3.config import default_threads
         args.threads = default_threads()
+    requested_style = args.vista_style
     if args.vista_style is None:
         args.vista_style = 'journal' if args.clade else 'publication'
     if args.clade:
@@ -265,9 +346,47 @@ def main(argv=None):
             return compare(args,lib,keys)
         except (ValueError, RuntimeError, OSError) as exc:
             ap.error(str(exc))
-    # legacy: quickmap3 <dir> is simply INPUT=dir, now auto-detected
     from qm3.pipeline import run_pipeline
-    return run_pipeline(args)
+    auto_lib = None
+    auto_keys = None
+    try:
+        from qm3.catalog import RefLibrary
+        probe_lib = RefLibrary(args.ref_dir)
+        auto_keys = _auto_four_reference_keys(args, probe_lib)
+        if auto_keys:
+            auto_lib = probe_lib
+    except Exception:
+        auto_lib = None
+        auto_keys = None
+    rc = run_pipeline(args)
+    if rc == 0 and auto_keys:
+        outdir = _default_outdir(args)
+        panel_out = _next_empty_subdir(outdir, 'four_reference')
+        pargs = argparse.Namespace(**vars(args))
+        pargs.clade = 'teleost'
+        pargs.out = panel_out
+        pargs.vista_style = requested_style if requested_style in ('journal', 'journal-full') else 'journal'
+        if not getattr(pargs, 'input', None) and not getattr(pargs, 'query_list', None):
+            try:
+                dna, _protein = discover_cwd_input()
+                pargs.input = dna
+            except Exception:
+                pass
+        try:
+            from qm3.panel import compare
+            sys.stderr.write('[%s] Auto four-reference comparative VISTA (teleost)\n' % time.strftime('%H:%M:%S'))
+            sys.stderr.flush()
+            crc = compare(pargs, auto_lib, auto_keys)
+            if crc:
+                rc = crc
+            else:
+                _merge_panel_outputs(outdir, panel_out)
+                sys.stderr.write('[%s] Combined figures: %s\n' % (time.strftime('%H:%M:%S'), os.path.join(outdir, 'figures')))
+                sys.stderr.flush()
+        except Exception as exc:
+            sys.stderr.write('! Auto four-reference comparison skipped: %s\n' % exc)
+            sys.stderr.flush()
+    return rc
 
 
 if __name__ == '__main__':

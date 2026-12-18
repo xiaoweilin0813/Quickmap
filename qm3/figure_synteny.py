@@ -106,9 +106,10 @@ def _draw_synteny_figure(plt, PdfPages, j, gene, lv, layout='schematic', orienta
     ref = lv.get('reference') or {}
     syn = lv.get('synteny') or {}
     metrics = lv.get('metrics') or syn.get('metrics') or {}
-    anchors = syn.get('anchors') or []
-    if not anchors:
+    all_anchors = syn.get('anchors') or []
+    if not all_anchors:
         return None
+    anchors = list(all_anchors)
     qorient = str(metrics.get('query_orientation') or 'UNRESOLVED')
     use_norm = (orientation == 'normalized')
     expected = syn.get('expected_target_region')
@@ -120,6 +121,50 @@ def _draw_synteny_figure(plt, PdfPages, j, gene, lv, layout='schematic', orienta
     asm = lv.get('assembly') or {}
     query_gaps = asm.get('query_gaps') or []
     ref_genes = {g['gene_key']: g for g in (ref.get('genes') or [])}
+    # Keep the synteny view readable: show the target and its immediate left/right
+    # flanking genes only. Distal anchors are still used for validation metrics.
+    target_geo = ref_genes.get(target_key) or target
+    try:
+        t_start = int(target_geo.get('start', 0) or 0)
+    except (TypeError, ValueError):
+        t_start = 0
+    try:
+        t_end = int(target_geo.get('end', t_start) or t_start)
+    except (TypeError, ValueError):
+        t_end = t_start
+    anchor_names = {a.get('gene') for a in all_anchors}
+    left_key = metrics.get('immediate_left')
+    right_key = metrics.get('immediate_right')
+    if left_key == target_key or left_key not in anchor_names:
+        left_key = None
+    if right_key == target_key or right_key not in anchor_names:
+        right_key = None
+    if not left_key or not right_key:
+        def _anchor_bounds(a):
+            g = ref_genes.get(a.get('gene')) or {}
+            s = a.get('ref_start', g.get('start'))
+            e = a.get('ref_end', g.get('end'))
+            try:
+                s = int(s)
+            except (TypeError, ValueError):
+                s = 0
+            try:
+                e = int(e)
+            except (TypeError, ValueError):
+                e = s
+            return s, e
+        candidates = [(a.get('gene'), _anchor_bounds(a)) for a in all_anchors
+                      if a.get('gene') and a.get('gene') != target_key]
+        if not left_key:
+            left_c = [(k, b) for k, b in candidates if b[1] <= t_start or b[0] < t_start]
+            if left_c:
+                left_key = max(left_c, key=lambda x: x[1][1])[0]
+        if not right_key:
+            right_c = [(k, b) for k, b in candidates if b[0] >= t_end or b[1] > t_end]
+            if right_c:
+                right_key = min(right_c, key=lambda x: x[1][0])[0]
+    visible_keys = {k for k in (left_key, right_key) if k and k != target_key}
+    anchors = [a for a in all_anchors if a.get('gene') in visible_keys]
     ref_items = []
     for gk, g in ref_genes.items():
         if gk == target_key or any(a['gene'] == gk for a in anchors):
@@ -254,7 +299,7 @@ def _draw_synteny_figure(plt, PdfPages, j, gene, lv, layout='schematic', orienta
             tau(metrics.get('regional_kendall_tau', metrics.get('kendall_tau')))), False),
          ('Regional order pairs', '%s/%s; largest block %s/%s' % (
             metrics.get('consistent_order_pairs', '—'), metrics.get('total_order_pairs', '—'),
-            metrics.get('largest_collinear_block', '—'), len(anchors)), False),
+            metrics.get('largest_collinear_block', '—'), len(all_anchors)), False),
          ('Core collinearity', '%s; τ = %s' % (status(metrics.get('core_collinearity')), tau(metrics.get('core_kendall_tau'))), False),
          ('Core anchors', core_names, True),
          ('Core order / strand', '%s / %s' % (metrics.get('core_order_pairs', '—'), metrics.get('core_strand_consistency', '—')), False),
@@ -314,7 +359,8 @@ def _draw_synteny_figure(plt, PdfPages, j, gene, lv, layout='schematic', orienta
     fig.text(0.035, yf(total_h, 0.18), '\n'.join(title_lines), fontsize=FS_TITLE, fontstyle='italic',
              color=C_TEXT, va='top', ha='left', linespacing=1.2)
     fig.text(0.965, yf(total_h, 0.20), 'Local microsynteny', fontsize=FS_SECTION, color=C_SECONDARY, va='top', ha='right')
-    description = 'Schematic gene order · not to scale' if layout == 'schematic' else 'Genomic coordinates · independent track scales'
+    description = ('Schematic gene order · not to scale' if layout == 'schematic'
+                   else 'Genomic coordinates · independent track scales') + ' · target ±1 flanking genes'
     description += ' · query display: %s' % ('orientation-normalized' if use_norm else 'raw')
     fig.text(0.035, yf(total_h, subtitle_y), description, fontsize=FS_SMALL, color=C_SECONDARY, va='top')
     fig.text(0.035, yf(total_h, plot_top - 0.14), 'a', fontsize=FS_PANEL, fontweight='bold', color=C_TEXT, va='center')

@@ -1193,7 +1193,7 @@ def create_figures(outdir, j, res=None, synteny_layout='schematic', vista_style=
     rc = _figure_rc()
     with mpl.rc_context(rc):
         from .version import VERSION
-        with PdfPages(combined, metadata={'Title': 'Quickmap gene projections', 'Creator': 'Quickmap v' + VERSION}) as cpdf:
+        with PdfPages(combined, metadata={'Title': 'Quickmap gene projections', 'Creator': 'Quickmap ' + VERSION}) as cpdf:
             for gene in genes:
                 gkey = gene.get('gene_key', 'gene')
                 base = os.path.join(fdir, '%s_%s_projection' % (safe(qname), safe(gkey)))

@@ -41,7 +41,7 @@ def banner_text():
     for art in _ART:
         rows.append(_line(art, width))
     rows.append(_line('', width))
-    rows.append(_center('快速蛋白到基因组窗口映射工具  v%s' % VERSION, width))
+    rows.append(_center('快速蛋白到基因组窗口映射工具  %s' % VERSION, width))
     rows.append(_center('%s · 预览版' % RELEASE_NAME, width))
     rows.append(_center('作者: %s    邮箱: %s' % (AUTHOR, CONTACT_EMAIL), width))
     rows.append(_center('项目: %s' % PROJECT_URL, width))

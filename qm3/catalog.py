@@ -97,7 +97,7 @@ class RefLibrary(object):
                         return {'species': m.get('species', name), 'common_name': m.get('common_name', ''),
                                 'accession': m.get('accession', 'custom'), 'assembly_name': m.get('assembly_name', 'custom'),
                                 'genome_url': '', 'gff_url': '', 'clade': m.get('clade', 'custom')}
-            raise RuntimeError('Unknown reference species: %s. Run "quickmap3 ref list" or "quickmap3 ref add" first.' % species_token)
+            raise RuntimeError('Unknown reference species: %s. Run "quickmap ref list" or "quickmap ref add" first.' % species_token)
         return row
 
     def installed(self, species_key):
