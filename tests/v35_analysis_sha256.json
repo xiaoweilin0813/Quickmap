@@ -1,0 +1,22 @@
+{
+  "qm3/locus.py": "411d434533cb3e460df411c71813ff5de3e8e5bf15943f2d317e7badee833d0a",
+  "qm3/analyze.py": "36f4886ed1028ffb9b1c0c142765ad3a2a2d7227cb831ccedb584e285bf4bf7c",
+  "qm3/report.py": "7ecd893e310b51c4878f0f96d2ba7a91e0476a039f7dede364fc26e96013fbdc",
+  "qm3/chain.py": "c168752c53662e1be558ba4b27b20504c489d6323ad776b82f36e61dffe34830",
+  "qm3/miniprot.py": "10488d676152779c6e2acb7a209a2e7b98d30b32641f6ec9aabe2ebea7bbe60a",
+  "qm3/fasta_utils.py": "6ccc18a48bb82e8a04e9ac249cf4226755de1cab4e389c911e52d25ce1891342",
+  "qm3/toga2.py": "38d8dcf869c8a06e61c186002583290f9177263412660a5d6097c69bf98c18f1",
+  "qm3/catalog.py": "9f948d3e179133e761002b348b78a64531e02179194f9c73f3093103dd79cde9",
+  "qm3/config.py": "c363d3605c474f628271a2d3304057fcf8a445d71e5f2aab356469cbc816160a",
+  "rust/qmfast/src/aa_kmer.rs": "08f3b80ef342c1aca52c6ecfb933cfa4f3c459f37db10179d288ad372c52b5b3",
+  "rust/qmfast/src/align.rs": "c20467acbbd2f51899ca1df75324f3f03f52f6f504ab7dfdb19b8f285bd08d8b",
+  "rust/qmfast/src/fasta.rs": "29167afc0a3f30e2a2bc4ee9408ebaa2d1e218b2ed0f2e43b2e05b053ecbb152",
+  "rust/qmfast/src/json.rs": "0b00f7d96f47cca19ab9b9fc0f0dbd55f20714fb0bafa96a928bae64e2187aa0",
+  "rust/qmfast/src/miniprot.rs": "69904c5d7b02a93e7fd43d2b65014b64b85f135707989e4585607e8a870bb02a",
+  "rust/qmfast/src/refdb.rs": "8f348e8deef5fb0df7d561d5308d3c41e70bb861adc545d658be8a953f8ac4e6",
+  "rust/qmfast/src/sketch.rs": "b93f7d314b296c011beee321cc6dd3c0da2ad598ef3832c988a778ce66940473",
+  "rust/qmfast/src/util.rs": "ddc2431f7afc4dadfed1cc3cc79faff0f673edf72b94d0366da5c42097c0d090",
+  "rust/qmfast/Cargo.lock": "a1f8b63aeb39d519378533ed156a363b65e6fad28e90e2176ff208b6b1c30411",
+  "rust/qmfast/Cargo.toml": "c48a03c786bae3fc839ad26be0ac01d86e1f15fe7c87ce0a2c9c35704ffd791a",
+  "catalog/model_species.tsv": "8559790789d63732354a7253532c5695ca3c6547c6a90c446cd4e1dfe352284f"
+}
